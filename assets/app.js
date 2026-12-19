@@ -1,10 +1,10 @@
-/* California Burrito Store Health Radar — Interactive Frontend (Zero Backend) */
+/* California Burrito Store Health Radar — 90-Day Chronological Frontend (Zero Backend) */
 
 const state = {
   data: null,
   activeTab: 'overview',
-  storeFilter: { search: '', region: 'ALL', format: 'ALL', tier: 'ALL', sortKey: 'google_rating', sortDir: 'asc' },
-  evidenceFilter: { search: '', region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', storeCode: 'ALL' },
+  storeFilter: { search: '', region: 'ALL', format: 'ALL', tier: 'ALL', sortKey: 'r90_avg_rating', sortDir: 'asc' },
+  evidenceFilter: { search: '', region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', reply: 'ALL', storeCode: 'ALL' },
   charts: {},
 };
 
@@ -20,8 +20,9 @@ function esc(str) {
 }
 
 function ratingClass(r) {
-  if (r < 4.2) return 'rating-low';
-  if (r <= 4.3) return 'rating-mid';
+  if (r == null) return '';
+  if (r < 4.0) return 'rating-low';
+  if (r < 4.3) return 'rating-mid';
   return 'rating-high';
 }
 
@@ -42,12 +43,7 @@ function switchTab(tabId) {
 }
 
 function jumpToStoreEvidence(storeCode) {
-  state.evidenceFilter.storeCode = storeCode;
-  state.evidenceFilter.region = 'ALL';
-  state.evidenceFilter.format = 'ALL';
-  state.evidenceFilter.theme = 'ALL';
-  state.evidenceFilter.star = 'ALL';
-  state.evidenceFilter.search = '';
+  state.evidenceFilter = { search: '', region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', reply: 'ALL', storeCode };
   syncEvidenceControls();
   renderEvidence();
   switchTab('evidence');
@@ -65,62 +61,91 @@ function jumpToThemeEvidence(themeId) {
 
 function renderHeaderAndHero(d) {
   document.getElementById('snapshotMeta').textContent =
-    `Live Census: ${d.meta.total_active_stores} active outlets · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime reviews · Snapshot ${d.meta.snapshot_date}`;
+    `${d.meta.total_active_stores}/130 outlets · ${d.meta.total_90d_reviews.toLocaleString()} newest 90-day reviews (since ${d.meta.cutoff_date}) · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime`;
 
   const blr = d.regional_breakdown.find((r) => r.region === 'Bengaluru');
   const ncr = d.regional_breakdown.find((r) => r.region === 'Delhi NCR');
   const bom = d.regional_breakdown.find((r) => r.region === 'Mumbai');
-  const expansionStores = d.meta.total_active_stores - blr.store_count;
   const topTheme = d.themes[0];
   const secondTheme = d.themes[1];
-  const spread = (bom.weighted_rating - blr.weighted_rating).toFixed(2);
-  const avgLowPerStore = (d.kpis.featured_low13_count / d.meta.total_active_stores).toFixed(1);
+  const spread90Ncr = (ncr.r90_avg_rating - blr.r90_avg_rating).toFixed(2);
+  const spread90Bom = (bom.r90_avg_rating - blr.r90_avg_rating).toFixed(2);
+  const unanswered12 = d.kpis.r90_low12_count - d.kpis.r90_reply_12_count;
 
   document.getElementById('heroHeadline').textContent =
-    `Embassy Tech Village Sits at 3.8★ (786 Reviews) — and Bengaluru Holds All 5 Sub-4.2★ Outlets`;
+    `ITPL Whitefield (3.13★) & Brookefield (3.07★) Are Bleeding in the Last 90 Days — While Bengaluru Runs 17.8% Severe 1–2★ Reviews`;
 
   document.getElementById('heroSummary').innerHTML = `
-    While all <strong>${expansionStores} expansion outlets</strong> across Delhi NCR, Hyderabad, Chennai, Pune, and Mumbai have <strong>zero stores below 4.2★</strong> (a <strong>${spread}★ regional spread</strong> from Mumbai at <strong>${bom.weighted_rating}★</strong> and Delhi NCR at <strong>${ncr.weighted_rating}★</strong> down to Bengaluru at <strong>${blr.weighted_rating}★</strong>), <strong>100% of sub-4.2★ outlets (${blr.stores_below_42}/${d.kpis.stores_below_42})</strong> sit in Bengaluru—led by <strong>Embassy Tech Village (3.8★ across 786 reviews)</strong> and <strong>Banashankari (3.8★ across 118 reviews)</strong>.
-    Across the 650-review featured corpus (<strong>n=${d.kpis.featured_low13_count}</strong> low-star reviews, avg <strong>${avgLowPerStore}/store</strong>), <strong>${topTheme.label} (${topTheme.pct_of_low13}%)</strong> and <strong>${secondTheme.label} (${secondTheme.pct_of_low13}%)</strong> dominate complaints—one a store-floor service failure, the other a deliberate margin trade-off.
+    Across <strong>${d.meta.total_90d_reviews.toLocaleString()} newest 90-day Google Maps reviews</strong> covering <strong>100% of all ${d.meta.total_active_stores} outlets</strong> (avg ${d.meta.avg_90d_reviews_per_store}/store),
+    <strong>Bengaluru averages ${blr.r90_avg_rating}★ (${blr.r90_low12_pct}% severe 1–2★, n=${blr.r90_reviews})</strong>—trailing <strong>Delhi NCR (${ncr.r90_avg_rating}★, ${ncr.r90_low12_pct}% 1–2★)</strong> by <strong>${spread90Ncr}★</strong> and <strong>Mumbai (${bom.r90_avg_rating}★)</strong> by <strong>${spread90Bom}★</strong>, while holding all 5 lifetime sub-4.2★ stores (led by <strong>Embassy Tech Village at 3.8★ across 786 reviews / 3.50★ 90d</strong>).
+    In written 90-day complaints (<strong>n=${d.kpis.r90_substantive_complaints}</strong>), <strong>${topTheme.label} (${topTheme.pct_of_substantive}%)</strong> and <strong>${secondTheme.label} (${secondTheme.pct_of_substantive}%)</strong> dominate—one a store-floor service problem, the other a deliberate margin trade-off—and <strong>${unanswered12} of ${d.kpis.r90_low12_count} severe 1–2★ reviews (${(100 - d.kpis.r90_reply_12_pct).toFixed(1)}%) went unanswered</strong>.
   `;
 
-  document.getElementById('kpiFleet').textContent = d.meta.total_active_stores;
-  document.getElementById('kpiFleetSub').textContent = `${d.meta.regions_count} regions · ${d.meta.cities_count} cities · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime reviews`;
+  document.getElementById('kpiSpread').textContent = `${spread90Ncr}★–${spread90Bom}★`;
+  document.getElementById('kpiSpreadSub').textContent = `90d avg: BLR ${blr.r90_avg_rating}★ vs NCR ${ncr.r90_avg_rating}★ / BOM ${bom.r90_avg_rating}★ (Fleet ${d.kpis.r90_avg_rating}★)`;
 
-  document.getElementById('kpiRating').textContent = `${spread}★ Spread`;
-  document.getElementById('kpiRatingSub').textContent = `Mumbai ${bom.weighted_rating}★ & NCR ${ncr.weighted_rating}★ vs. Bengaluru ${blr.weighted_rating}★ (Fleet ${d.kpis.weighted_lifetime_rating}★)`;
+  document.getElementById('kpiLow12').textContent = `${d.kpis.r90_low12_pct}%`;
+  document.getElementById('kpiLow12Sub').textContent = `${d.kpis.r90_low12_count} severe 1–2★ (${d.kpis.r90_low13_count} total 1–3★) · ${d.kpis.critical_stores_count} Critical stores`;
 
-  document.getElementById('kpiCritical').textContent = `${d.kpis.stores_below_42} Below 4.2★`;
-  document.getElementById('kpiCriticalSub').textContent = `All 5 in Bengaluru (0/78 in expansion) · ${d.kpis.critical_stores_count} Critical total`;
+  document.getElementById('kpiReply').textContent = `${d.kpis.r90_reply_12_pct}%`;
+  document.getElementById('kpiReplySub').textContent = `${d.kpis.r90_reply_12_count}/${d.kpis.r90_low12_count} replied · ${unanswered12} severe 1–2★ left unanswered`;
 
-  document.getElementById('kpiCorpus').textContent = `n=${d.kpis.featured_low13_count} (1–3★)`;
-  document.getElementById('kpiCorpusSub').textContent = `Avg ${avgLowPerStore}/store (5 featured/store) · ${d.kpis.featured_low12_count} severe 1–2★ · ${d.kpis.featured_theme_coverage_pct}% tagged`;
+  document.getElementById('kpiNoise').textContent = `${d.kpis.r90_low_effort_5_pct}%`;
+  document.getElementById('kpiNoiseSub').textContent = `${d.kpis.r90_blank_5_count} blank + ${d.kpis.r90_short_5_count} ≤5-word 5★ reviews out of ${d.meta.total_90d_reviews.toLocaleString()}`;
 }
 
 function renderOverviewCharts(d) {
   const chartText = '#9aa4b2';
   const gridColor = 'rgba(255,255,255,0.06)';
 
-  // 1. Regional Weighted Rating
-  const regCtx = document.getElementById('chartRegionRating');
-  state.charts.region = new Chart(regCtx, {
+  // 1. 90-Day vs Lifetime Regional Rating
+  state.charts.region = new Chart(document.getElementById('chartRegionRating'), {
     type: 'bar',
     data: {
-      labels: d.regional_breakdown.map((r) => `${r.region} (${r.store_count})`),
+      labels: d.regional_breakdown.map((r) => `${r.region} (n=${r.r90_reviews})`),
       datasets: [
         {
-          label: 'Weighted Rating (★)',
+          label: '90-Day Avg ★',
+          data: d.regional_breakdown.map((r) => r.r90_avg_rating),
+          backgroundColor: '#e31f2d',
+          borderRadius: 5,
+        },
+        {
+          label: 'Lifetime Weighted ★',
           data: d.regional_breakdown.map((r) => r.weighted_rating),
-          backgroundColor: d.regional_breakdown.map((r) =>
-            r.weighted_rating < 4.45 ? '#e31f2d' : r.weighted_rating < 4.55 ? '#f59e0b' : '#22c55e'
-          ),
-          borderRadius: 6,
-          barThickness: 28,
+          backgroundColor: 'rgba(148, 163, 184, 0.45)',
+          borderRadius: 5,
         },
       ],
     },
     options: {
       indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#cbd5e1' } } },
+      scales: {
+        x: { min: 3.9, max: 5.0, grid: { color: gridColor }, ticks: { color: chartText } },
+        y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
+      },
+    },
+  });
+
+  // 2. 90-Day Severe 1-2★ Share by Region
+  state.charts.low12 = new Chart(document.getElementById('chartRegionLow12'), {
+    type: 'bar',
+    data: {
+      labels: d.regional_breakdown.map((r) => r.region),
+      datasets: [
+        {
+          label: '90-Day 1–2★ Share (%)',
+          data: d.regional_breakdown.map((r) => r.r90_low12_pct),
+          backgroundColor: d.regional_breakdown.map((r) => (r.r90_low12_pct >= 15 ? '#e31f2d' : r.r90_low12_pct >= 10 ? '#f59e0b' : '#22c55e')),
+          borderRadius: 6,
+          barThickness: 32,
+        },
+      ],
+    },
+    options: {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
@@ -129,92 +154,56 @@ function renderOverviewCharts(d) {
           callbacks: {
             label: (ctx) => {
               const r = d.regional_breakdown[ctx.dataIndex];
-              return ` ${r.weighted_rating}★ weighted (${r.lifetime_reviews.toLocaleString()} reviews, ${r.stores_below_42} below 4.2★)`;
+              return ` ${r.r90_low12_pct}% (${r.r90_low12} of ${r.r90_reviews} reviews)`;
             },
           },
         },
       },
       scales: {
-        x: { min: 4.2, max: 4.85, grid: { color: gridColor }, ticks: { color: chartText } },
-        y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
-      },
-    },
-  });
-
-  // 2. Format Comparison
-  const fmtCtx = document.getElementById('chartFormatRating');
-  state.charts.format = new Chart(fmtCtx, {
-    type: 'bar',
-    data: {
-      labels: d.format_breakdown.map((f) => `${f.format} (${f.store_count})`),
-      datasets: [
-        {
-          label: 'Weighted Rating (★)',
-          data: d.format_breakdown.map((f) => f.weighted_rating),
-          backgroundColor: ['#e31f2d', '#f59e0b', '#22c55e'],
-          borderRadius: 6,
-          barThickness: 36,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (ctx) => {
-              const f = d.format_breakdown[ctx.dataIndex];
-              return ` ${f.weighted_rating}★ (${f.lifetime_reviews.toLocaleString()} reviews, ${f.critical_stores} critical stores)`;
-            },
-          },
-        },
-      },
-      scales: {
-        y: { min: 4.2, max: 4.65, grid: { color: gridColor }, ticks: { color: chartText } },
+        y: { beginAtZero: true, max: 22, grid: { color: gridColor }, ticks: { color: chartText, callback: (v) => `${v}%` } },
         x: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
       },
     },
   });
 
-  // 3. Store Rating Distribution Histogram
-  const histCtx = document.getElementById('chartRatingHist');
-  state.charts.hist = new Chart(histCtx, {
+  // 3. Owner Reply Rate on 1-2★ by Region
+  state.charts.reply = new Chart(document.getElementById('chartReplyRate'), {
     type: 'bar',
     data: {
-      labels: d.kpis.store_rating_buckets.map((b) => b.label),
+      labels: d.regional_breakdown.map((r) => `${r.region} (${r.r90_reply12_count}/${r.r90_low12})`),
       datasets: [
         {
-          label: 'Stores',
-          data: d.kpis.store_rating_buckets.map((b) => b.count),
-          backgroundColor: ['#dc2626', '#ef4444', '#f59e0b', '#84cc16', '#22c55e', '#10b981'],
+          label: '1–2★ Owner Reply Rate (%)',
+          data: d.regional_breakdown.map((r) => r.r90_reply12_pct ?? 0),
+          backgroundColor: d.regional_breakdown.map((r) => ((r.r90_reply12_pct ?? 0) >= 65 ? '#22c55e' : (r.r90_reply12_pct ?? 0) >= 50 ? '#f59e0b' : '#e31f2d')),
           borderRadius: 6,
+          barThickness: 26,
         },
       ],
     },
     options: {
+      indexAxis: 'y',
       responsive: true,
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: chartText } },
-        x: { grid: { display: false }, ticks: { color: '#e2e8f0' } },
+        x: { beginAtZero: true, max: 100, grid: { color: gridColor }, ticks: { color: chartText, callback: (v) => `${v}%` } },
+        y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 12 } } },
       },
     },
   });
 
-  // 4. Featured Corpus Theme Bar (Overview snapshot)
-  const themeMiniCtx = document.getElementById('chartOverviewThemes');
-  state.charts.overviewThemes = new Chart(themeMiniCtx, {
+  // 4. Operational Themes (Overview)
+  const activeThemes = d.themes.filter((t) => t.count_13 > 0);
+  state.charts.overviewThemes = new Chart(document.getElementById('chartOverviewThemes'), {
     type: 'bar',
     data: {
-      labels: d.themes.map((t) => t.short_label),
+      labels: activeThemes.map((t) => t.short_label),
       datasets: [
         {
-          label: '1–3★ Mentions',
-          data: d.themes.map((t) => t.count_13),
-          backgroundColor: d.themes.map((t) => t.color),
+          label: '90-Day Written 1–3★ Mentions',
+          data: activeThemes.map((t) => t.count_13),
+          backgroundColor: activeThemes.map((t) => t.color),
           borderRadius: 5,
         },
       ],
@@ -228,8 +217,8 @@ function renderOverviewCharts(d) {
         tooltip: {
           callbacks: {
             label: (ctx) => {
-              const t = d.themes[ctx.dataIndex];
-              return ` n=${t.count_13} (${t.pct_of_low13}% of 1–3★ reviews · ${t.count_12} severe 1–2★)`;
+              const t = activeThemes[ctx.dataIndex];
+              return ` n=${t.count_13} (${t.pct_of_substantive}% of written 1–3★ · ${t.count_12} severe 1–2★)`;
             },
           },
         },
@@ -239,10 +228,7 @@ function renderOverviewCharts(d) {
         y: { grid: { display: false }, ticks: { color: '#e2e8f0', font: { size: 12 } } },
       },
       onClick: (_, elements) => {
-        if (elements.length) {
-          const t = d.themes[elements[0].index];
-          jumpToThemeEvidence(t.id);
-        }
+        if (elements.length) jumpToThemeEvidence(activeThemes[elements[0].index].id);
       },
     },
   });
@@ -256,22 +242,21 @@ function renderWatchlist(d) {
         ? s.top_themes
             .map((t) => `<span class="theme-pill" data-theme="${esc(t.id)}">${esc(THEME_MAP[t.id]?.short_label || t.id)} (${t.count})</span>`)
             .join('')
-        : '<span style="color:var(--text-dim)">No tagged low-star</span>';
+        : '<span style="color:var(--text-dim)">—</span>';
+      const repStr = s.r90_low12_count ? `${s.r90_reply12_count}/${s.r90_low12_count} (${s.r90_reply12_pct}%)` : '—';
       return `
         <tr>
           <td>
             <div style="font-weight:700;color:var(--text)">${esc(s.short_name)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">${esc(s.city)} · ${esc(s.store_code)}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">${esc(s.city)} · ${esc(s.store_code)} · ${s.google_review_count.toLocaleString()} life revs</div>
           </td>
           <td><span class="badge badge-neutral">${esc(s.format)}</span></td>
+          <td class="num"><span class="rating-chip ${ratingClass(s.r90_avg_rating)}">${s.r90_avg_rating != null ? s.r90_avg_rating.toFixed(2) + '★' : 'n/a'}</span> <span style="font-size:11px;color:var(--text-dim)">(n=${s.r90_count})</span></td>
           <td class="num"><span class="rating-chip ${ratingClass(s.google_rating)}">${s.google_rating.toFixed(1)}★</span></td>
-          <td class="num">${s.google_review_count.toLocaleString()}</td>
-          <td class="num">${s.featured_low12_count} / ${s.featured_reviews_count}</td>
-          <td>${tierBadge(s.risk_tier)}</td>
+          <td class="num"><strong style="color:#f87171">${s.r90_low12_pct}%</strong> <span style="font-size:11px;color:var(--text-dim)">(${s.r90_low12_count}/${s.r90_count})</span></td>
+          <td class="num">${repStr}</td>
           <td>${themesHtml}</td>
-          <td class="num">
-            <button class="btn-link" data-jump-store="${esc(s.store_code)}">Reviews →</button>
-          </td>
+          <td class="num"><button class="btn-link" data-jump-store="${esc(s.store_code)}">Reviews →</button></td>
         </tr>
       `;
     })
@@ -295,7 +280,10 @@ function populateFilters(d) {
   const evTheme = document.getElementById('evTheme');
   evTheme.innerHTML =
     '<option value="ALL">All Themes</option>' +
-    d.themes.map((t) => `<option value="${esc(t.id)}">${esc(t.short_label)} (n=${t.count_13})</option>`).join('');
+    d.themes
+      .filter((t) => t.count_13 > 0)
+      .map((t) => `<option value="${esc(t.id)}">${esc(t.short_label)} (n=${t.count_13})</option>`)
+      .join('');
 
   const evStore = document.getElementById('evStore');
   const storesWithEvidence = [...new Map(d.evidence_feed.map((e) => [e.store_code, `${e.store_name} (${e.city})`])).entries()]
@@ -313,9 +301,7 @@ function renderStoresTable() {
     if (region !== 'ALL' && s.region !== region) return false;
     if (format !== 'ALL' && s.format !== format) return false;
     if (tier !== 'ALL' && s.risk_tier !== tier) return false;
-    if (q && !`${s.short_name} ${s.name} ${s.city} ${s.region} ${s.address} ${s.store_code}`.toLowerCase().includes(q)) {
-      return false;
-    }
+    if (q && !`${s.short_name} ${s.name} ${s.city} ${s.region} ${s.address} ${s.store_code}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -329,54 +315,45 @@ function renderStoresTable() {
 
   document.getElementById('storesCountLabel').textContent = `Showing ${list.length} of ${state.data.stores.length} active outlets`;
 
-  const tbody = document.getElementById('storesTableBody');
-  tbody.innerHTML = list
-    .map((s) => {
-      const themesHtml = s.top_themes.length
-        ? s.top_themes
-            .map((t) => `<span class="theme-pill" data-theme="${esc(t.id)}">${esc(THEME_MAP[t.id]?.short_label || t.id)}</span>`)
-            .join('')
-        : '<span style="color:var(--text-dim)">—</span>';
-      return `
-        <tr>
-          <td>
-            <div style="font-weight:700">${esc(s.short_name)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">${esc(s.city)}, ${esc(s.state)} · ${esc(s.store_code)}</div>
-          </td>
-          <td>${esc(s.region)}</td>
-          <td><span class="badge badge-neutral">${esc(s.format)}</span></td>
-          <td class="num"><span class="rating-chip ${ratingClass(s.google_rating)}">${s.google_rating.toFixed(1)}★</span></td>
-          <td class="num">${s.google_review_count.toLocaleString()}</td>
-          <td class="num">${s.featured_low13_count} (${s.featured_low12_count} 1–2★)</td>
-          <td>${tierBadge(s.risk_tier)}</td>
-          <td>${themesHtml}</td>
-          <td class="num" style="white-space:nowrap">
-            ${s.featured_low13_count > 0 ? `<button class="btn-link" data-jump-store="${esc(s.store_code)}">Evidence</button> · ` : ''}
-            <a href="${esc(s.google_maps_url)}" target="_blank" rel="noopener">Maps ↗</a>
-          </td>
-        </tr>
-      `;
-    })
+  document.getElementById('storesTableBody').innerHTML = list
+    .map((s) => `
+      <tr>
+        <td>
+          <div style="font-weight:700">${esc(s.short_name)}</div>
+          <div style="font-size:11.5px;color:var(--text-muted)">${esc(s.city)}, ${esc(s.state)} · ${esc(s.store_code)}</div>
+        </td>
+        <td>${esc(s.region)}</td>
+        <td><span class="badge badge-neutral">${esc(s.format)}</span></td>
+        <td class="num"><span class="rating-chip ${ratingClass(s.r90_avg_rating)}">${s.r90_avg_rating != null ? s.r90_avg_rating.toFixed(2) + '★' : 'n/a'}</span> <span style="font-size:11px;color:var(--text-dim)">(n=${s.r90_count})</span></td>
+        <td class="num"><span class="rating-chip ${ratingClass(s.google_rating)}">${s.google_rating.toFixed(1)}★</span></td>
+        <td class="num">${s.google_review_count.toLocaleString()}</td>
+        <td class="num">${s.r90_low12_pct}% <span style="font-size:11px;color:var(--text-dim)">(${s.r90_low12_count}/${s.r90_count})</span></td>
+        <td>${tierBadge(s.risk_tier)}</td>
+        <td class="num" style="white-space:nowrap">
+          ${s.r90_low13_count > 0 ? `<button class="btn-link" data-jump-store="${esc(s.store_code)}">Evidence</button> · ` : ''}
+          <a href="${esc(s.google_maps_url)}" target="_blank" rel="noopener">Maps ↗</a>
+        </td>
+      </tr>
+    `)
     .join('');
 }
 
 function renderThemesTab(d) {
-  // Full Theme Chart
-  const ctx = document.getElementById('chartThemesFull');
-  state.charts.themesFull = new Chart(ctx, {
+  const activeThemes = d.themes.filter((t) => t.count_13 > 0);
+  state.charts.themesFull = new Chart(document.getElementById('chartThemesFull'), {
     type: 'bar',
     data: {
-      labels: d.themes.map((t) => t.label),
+      labels: activeThemes.map((t) => t.label),
       datasets: [
         {
           label: 'Severe 1–2★ Reviews',
-          data: d.themes.map((t) => t.count_12),
+          data: activeThemes.map((t) => t.count_12),
           backgroundColor: '#e31f2d',
           borderRadius: 4,
         },
         {
           label: '3★ Reviews',
-          data: d.themes.map((t) => t.count_13 - t.count_12),
+          data: activeThemes.map((t) => t.count_13 - t.count_12),
           backgroundColor: '#f59e0b',
           borderRadius: 4,
         },
@@ -386,75 +363,53 @@ function renderThemesTab(d) {
       indexAxis: 'y',
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { labels: { color: '#cbd5e1' } },
-      },
+      plugins: { legend: { labels: { color: '#cbd5e1' } } },
       scales: {
         x: { stacked: true, beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#9aa4b2' } },
         y: { stacked: true, grid: { display: false }, ticks: { color: '#e2e8f0', font: { weight: '600' } } },
       },
       onClick: (_, elements) => {
-        if (elements.length) jumpToThemeEvidence(d.themes[elements[0].index].id);
+        if (elements.length) jumpToThemeEvidence(activeThemes[elements[0].index].id);
       },
     },
   });
 
-  // Regional Theme Matrix
-  const regHead = document.getElementById('regionMatrixHead');
-  const regBody = document.getElementById('regionMatrixBody');
-  const top6Themes = d.themes.slice(0, 6);
-  regHead.innerHTML =
-    '<tr><th>Region</th><th class="num">Stores</th><th class="num">1–3★ Sample</th>' +
+  const top6Themes = activeThemes.slice(0, 6);
+  document.getElementById('regionMatrixHead').innerHTML =
+    '<tr><th>Region</th><th class="num">90d Revs</th><th class="num">90d ★</th><th class="num">1–3★</th>' +
     top6Themes.map((t) => `<th class="num">${esc(t.short_label)}</th>`).join('') +
     '</tr>';
 
-  regBody.innerHTML = d.regional_breakdown
+  document.getElementById('regionMatrixBody').innerHTML = d.regional_breakdown
     .map((r) => {
       const cells = top6Themes
         .map((t) => {
           const val = r.themes?.[t.id] || 0;
-          const pct = r.featured_low13 ? Math.round((val / r.featured_low13) * 100) : 0;
-          const bg =
-            pct >= 40
-              ? 'rgba(227,31,45,0.32)'
-              : pct >= 20
-              ? 'rgba(245,158,11,0.25)'
-              : val > 0
-              ? 'rgba(148,163,184,0.14)'
-              : 'transparent';
+          const pct = r.r90_low13 ? Math.round((val / r.r90_low13) * 100) : 0;
+          const bg = pct >= 30 ? 'rgba(227,31,45,0.32)' : pct >= 15 ? 'rgba(245,158,11,0.25)' : val > 0 ? 'rgba(148,163,184,0.14)' : 'transparent';
           return `<td class="num"><span class="heat-cell" style="background:${bg}">${val}</span></td>`;
         })
         .join('');
-      return `<tr><td style="font-weight:700">${esc(r.region)}</td><td class="num">${r.store_count}</td><td class="num">${r.featured_low13}</td>${cells}</tr>`;
+      return `<tr><td style="font-weight:700">${esc(r.region)}</td><td class="num">${r.r90_reviews}</td><td class="num"><span class="rating-chip ${ratingClass(r.r90_avg_rating)}">${r.r90_avg_rating.toFixed(2)}★</span></td><td class="num">${r.r90_low13}</td>${cells}</tr>`;
     })
     .join('');
 
-  // Format Theme Matrix
-  const fmtHead = document.getElementById('formatMatrixHead');
-  const fmtBody = document.getElementById('formatMatrixBody');
-  fmtHead.innerHTML =
-    '<tr><th>Outlet Format</th><th class="num">Stores</th><th class="num">Weighted ★</th><th class="num">1–3★ Sample</th>' +
+  document.getElementById('formatMatrixHead').innerHTML =
+    '<tr><th>Outlet Format</th><th class="num">Stores</th><th class="num">90d ★</th><th class="num">1–3★</th>' +
     top6Themes.map((t) => `<th class="num">${esc(t.short_label)}</th>`).join('') +
     '</tr>';
 
-  fmtBody.innerHTML = d.format_breakdown
+  document.getElementById('formatMatrixBody').innerHTML = d.format_breakdown
     .map((f) => {
       const cells = top6Themes
         .map((t) => {
           const val = f.themes?.[t.id] || 0;
-          const pct = f.featured_low13 ? Math.round((val / f.featured_low13) * 100) : 0;
-          const bg =
-            pct >= 40
-              ? 'rgba(227,31,45,0.32)'
-              : pct >= 20
-              ? 'rgba(245,158,11,0.25)'
-              : val > 0
-              ? 'rgba(148,163,184,0.14)'
-              : 'transparent';
+          const pct = f.r90_low13 ? Math.round((val / f.r90_low13) * 100) : 0;
+          const bg = pct >= 30 ? 'rgba(227,31,45,0.32)' : pct >= 15 ? 'rgba(245,158,11,0.25)' : val > 0 ? 'rgba(148,163,184,0.14)' : 'transparent';
           return `<td class="num"><span class="heat-cell" style="background:${bg}">${val}</span></td>`;
         })
         .join('');
-      return `<tr><td style="font-weight:700">${esc(f.format)}</td><td class="num">${f.store_count}</td><td class="num"><span class="rating-chip ${ratingClass(f.weighted_rating)}">${f.weighted_rating.toFixed(2)}★</span></td><td class="num">${f.featured_low13}</td>${cells}</tr>`;
+      return `<tr><td style="font-weight:700">${esc(f.format)}</td><td class="num">${f.store_count}</td><td class="num"><span class="rating-chip ${ratingClass(f.r90_avg_rating)}">${f.r90_avg_rating.toFixed(2)}★</span></td><td class="num">${f.r90_low13}</td>${cells}</tr>`;
     })
     .join('');
 }
@@ -465,11 +420,12 @@ function syncEvidenceControls() {
   document.getElementById('evFormat').value = state.evidenceFilter.format;
   document.getElementById('evTheme').value = state.evidenceFilter.theme;
   document.getElementById('evStar').value = state.evidenceFilter.star;
+  document.getElementById('evReply').value = state.evidenceFilter.reply;
   document.getElementById('evStore').value = state.evidenceFilter.storeCode;
 }
 
 function renderEvidence() {
-  const { search, region, format, theme, star, storeCode } = state.evidenceFilter;
+  const { search, region, format, theme, star, reply, storeCode } = state.evidenceFilter;
   const q = search.trim().toLowerCase();
 
   const filtered = state.data.evidence_feed.filter((e) => {
@@ -477,12 +433,14 @@ function renderEvidence() {
     if (format !== 'ALL' && e.format !== format) return false;
     if (theme !== 'ALL' && !e.tags.includes(theme)) return false;
     if (star !== 'ALL' && String(e.rating) !== star) return false;
+    if (reply === 'YES' && !e.has_owner_reply) return false;
+    if (reply === 'NO' && e.has_owner_reply) return false;
     if (storeCode !== 'ALL' && e.store_code !== storeCode) return false;
     if (q && !`${e.text} ${e.store_name} ${e.city} ${e.region}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
-  document.getElementById('evCountLabel').textContent = `Showing ${filtered.length} of ${state.data.evidence_feed.length} anonymized 1–3★ featured reviews`;
+  document.getElementById('evCountLabel').textContent = `Showing ${filtered.length} of ${state.data.evidence_feed.length} anonymized 90-day 1–3★ reviews`;
 
   const container = document.getElementById('evidenceList');
   if (!filtered.length) {
@@ -493,24 +451,26 @@ function renderEvidence() {
   container.innerHTML = filtered
     .map((e) => {
       const starBadge =
-        e.rating === 1
-          ? '<span class="badge badge-critical">1★ Severe</span>'
-          : e.rating === 2
-          ? '<span class="badge badge-critical">2★ Low</span>'
+        e.rating <= 2
+          ? `<span class="badge badge-critical">${e.rating}★ Severe</span>`
           : '<span class="badge badge-watch">3★ Mixed</span>';
+      const replyBadge = e.has_owner_reply
+        ? '<span class="badge badge-healthy">Owner Replied</span>'
+        : '<span class="badge badge-neutral">Unanswered</span>';
       const pills = e.tags.length
         ? e.tags.map((tid) => `<span class="theme-pill" data-theme="${esc(tid)}">${esc(THEME_MAP[tid]?.short_label || tid)}</span>`).join('')
-        : '<span class="badge badge-neutral">Untagged</span>';
+        : '<span class="badge badge-neutral">No text / untagged</span>';
+      const textBody = e.text ? esc(e.text) : '<em style="color:var(--text-dim)">[Star-only rating with no written comment]</em>';
       return `
         <article class="evidence-card">
           <div class="evidence-head">
             <div>
               <div class="evidence-store">${esc(e.store_name)}</div>
-              <div class="evidence-meta">${esc(e.city)} · ${esc(e.format)} · Store ${e.store_rating.toFixed(1)}★ · ${esc(e.published_at || 'n/a')}</div>
+              <div class="evidence-meta">${esc(e.city)} · ${esc(e.format)} · Life ${e.store_rating.toFixed(1)}★ · ${esc(e.published_at || 'n/a')}</div>
             </div>
-            ${starBadge}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${starBadge}${replyBadge}</div>
           </div>
-          <p class="evidence-text">${esc(e.text)}</p>
+          <p class="evidence-text">${textBody}</p>
           <div class="evidence-foot">
             <div>${pills}</div>
             <a href="${esc(e.google_maps_url)}" target="_blank" rel="noopener" style="font-size:12px">Google Maps ↗</a>
@@ -526,7 +486,6 @@ function wireEvents() {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // Delegated clicks for jump buttons & theme pills
   document.body.addEventListener('click', (e) => {
     const storeBtn = e.target.closest('[data-jump-store]');
     if (storeBtn) {
@@ -534,28 +493,13 @@ function wireEvents() {
       return;
     }
     const themePill = e.target.closest('[data-theme]');
-    if (themePill) {
-      jumpToThemeEvidence(themePill.dataset.theme);
-    }
+    if (themePill) jumpToThemeEvidence(themePill.dataset.theme);
   });
 
-  // Store filters
-  document.getElementById('storeSearch').addEventListener('input', (e) => {
-    state.storeFilter.search = e.target.value;
-    renderStoresTable();
-  });
-  document.getElementById('storeRegion').addEventListener('change', (e) => {
-    state.storeFilter.region = e.target.value;
-    renderStoresTable();
-  });
-  document.getElementById('storeFormat').addEventListener('change', (e) => {
-    state.storeFilter.format = e.target.value;
-    renderStoresTable();
-  });
-  document.getElementById('storeTier').addEventListener('change', (e) => {
-    state.storeFilter.tier = e.target.value;
-    renderStoresTable();
-  });
+  document.getElementById('storeSearch').addEventListener('input', (e) => { state.storeFilter.search = e.target.value; renderStoresTable(); });
+  document.getElementById('storeRegion').addEventListener('change', (e) => { state.storeFilter.region = e.target.value; renderStoresTable(); });
+  document.getElementById('storeFormat').addEventListener('change', (e) => { state.storeFilter.format = e.target.value; renderStoresTable(); });
+  document.getElementById('storeTier').addEventListener('change', (e) => { state.storeFilter.tier = e.target.value; renderStoresTable(); });
   document.querySelectorAll('th.sortable').forEach((th) => {
     th.addEventListener('click', () => {
       const key = th.dataset.sort;
@@ -563,39 +507,21 @@ function wireEvents() {
         state.storeFilter.sortDir = state.storeFilter.sortDir === 'asc' ? 'desc' : 'asc';
       } else {
         state.storeFilter.sortKey = key;
-        state.storeFilter.sortDir = key === 'google_rating' ? 'asc' : 'desc';
+        state.storeFilter.sortDir = key.includes('rating') ? 'asc' : 'desc';
       }
       renderStoresTable();
     });
   });
 
-  // Evidence filters
-  document.getElementById('evSearch').addEventListener('input', (e) => {
-    state.evidenceFilter.search = e.target.value;
-    renderEvidence();
-  });
-  document.getElementById('evRegion').addEventListener('change', (e) => {
-    state.evidenceFilter.region = e.target.value;
-    renderEvidence();
-  });
-  document.getElementById('evFormat').addEventListener('change', (e) => {
-    state.evidenceFilter.format = e.target.value;
-    renderEvidence();
-  });
-  document.getElementById('evTheme').addEventListener('change', (e) => {
-    state.evidenceFilter.theme = e.target.value;
-    renderEvidence();
-  });
-  document.getElementById('evStar').addEventListener('change', (e) => {
-    state.evidenceFilter.star = e.target.value;
-    renderEvidence();
-  });
-  document.getElementById('evStore').addEventListener('change', (e) => {
-    state.evidenceFilter.storeCode = e.target.value;
-    renderEvidence();
-  });
+  document.getElementById('evSearch').addEventListener('input', (e) => { state.evidenceFilter.search = e.target.value; renderEvidence(); });
+  document.getElementById('evRegion').addEventListener('change', (e) => { state.evidenceFilter.region = e.target.value; renderEvidence(); });
+  document.getElementById('evFormat').addEventListener('change', (e) => { state.evidenceFilter.format = e.target.value; renderEvidence(); });
+  document.getElementById('evTheme').addEventListener('change', (e) => { state.evidenceFilter.theme = e.target.value; renderEvidence(); });
+  document.getElementById('evStar').addEventListener('change', (e) => { state.evidenceFilter.star = e.target.value; renderEvidence(); });
+  document.getElementById('evReply').addEventListener('change', (e) => { state.evidenceFilter.reply = e.target.value; renderEvidence(); });
+  document.getElementById('evStore').addEventListener('change', (e) => { state.evidenceFilter.storeCode = e.target.value; renderEvidence(); });
   document.getElementById('evReset').addEventListener('click', () => {
-    state.evidenceFilter = { search: '', region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', storeCode: 'ALL' };
+    state.evidenceFilter = { search: '', region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', reply: 'ALL', storeCode: 'ALL' };
     syncEvidenceControls();
     renderEvidence();
   });

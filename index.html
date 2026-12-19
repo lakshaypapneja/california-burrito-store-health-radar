@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>California Burrito — Store Health Radar (130-Outlet Census)</title>
-  <meta name="description" content="Independent public-data Google Maps store health audit across all 130 active California Burrito India outlets (92,447 lifetime reviews + 650 featured diagnostic reviews)." />
+  <title>California Burrito — Store Health Radar (130-Outlet 90-Day Audit)</title>
+  <meta name="description" content="Independent public-data Google Maps 90-day store health audit across all 130 active California Burrito India outlets (92,447 lifetime reviews + 1,993 newest 90-day reviews)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,14 +18,14 @@
         <div class="brand-mark">CB</div>
         <div>
           <div class="brand-title">California Burrito — Store Health Radar</div>
-          <div class="brand-sub" id="snapshotMeta">Loading live store census…</div>
+          <div class="brand-sub" id="snapshotMeta">Loading live 90-day store audit…</div>
         </div>
       </div>
       <nav class="nav-tabs" aria-label="Dashboard sections">
         <button class="nav-tab active" data-tab="overview">Overview</button>
         <button class="nav-tab" data-tab="stores">All 130 Outlets</button>
         <button class="nav-tab" data-tab="themes">Operational Themes</button>
-        <button class="nav-tab" data-tab="evidence">Evidence Feed</button>
+        <button class="nav-tab" data-tab="evidence">90-Day Evidence</button>
       </nav>
     </div>
   </header>
@@ -34,35 +34,35 @@
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel active">
       <div class="hero-banner">
-        <div class="hero-eyebrow">Independent Public-Data CX Audit · 130-Outlet Census (92,447 Lifetime Reviews)</div>
+        <div class="hero-eyebrow">Independent 90-Day Public-Data CX Audit · 130/130 Outlets Covered</div>
         <h1 class="hero-headline" id="heroHeadline">Loading headline finding…</h1>
         <p class="hero-summary" id="heroSummary"></p>
       </div>
 
       <div class="method-callout">
-        <strong>Visible Methodology Note (Sampling &amp; Per-Store n):</strong> Store ratings and review counts come from a <strong>100% live census</strong> of all 130 active outlets (92,447 lifetime Google Maps reviews). Written diagnostic text uses <strong>Google Places API v1 featured reviews</strong> (5 per store = 650 reviews; 201 low-star 1–3★, averaging <strong>1.5 low-star reviews per store</strong>). Because Google ranks featured reviews by relevance rather than sampling randomly or chronologically, theme counts are <strong>aggregated to Region and Format</strong>—never charted as per-store percentages.
+        <strong>Visible Methodology Note (90-Day Cap &amp; Per-Store n):</strong> Lifetime ratings cover a <strong>100% census</strong> of 130 active outlets (92,447 reviews). The 90-day corpus pulls <strong>1,993 newest chronological reviews</strong> (since <code>2026-09-20</code>) across <strong>130/130 stores</strong> (avg <strong>15.3/store</strong>; capped at 15/store for 115 stores and 20/store for 15 probe stores). Weekly trendlines are intentionally excluded to avoid per-store cap artefacts, and theme shares are aggregated to <strong>Region &amp; Format</strong> (not per-store %) because individual stores average 2.5 low-star reviews.
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <span class="kpi-label">Active Matched Fleet</span>
-          <span class="kpi-value" id="kpiFleet">—</span>
-          <span class="kpi-sub" id="kpiFleetSub"></span>
+          <span class="kpi-label">90-Day Regional Spread</span>
+          <span class="kpi-value accent-red" id="kpiSpread">—</span>
+          <span class="kpi-sub" id="kpiSpreadSub"></span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Weighted Lifetime Rating</span>
-          <span class="kpi-value accent-amber" id="kpiRating">—</span>
-          <span class="kpi-sub" id="kpiRatingSub"></span>
+          <span class="kpi-label">90-Day Severe 1–2★ Rate</span>
+          <span class="kpi-value accent-amber" id="kpiLow12">—</span>
+          <span class="kpi-sub" id="kpiLow12Sub"></span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Priority Intervention</span>
-          <span class="kpi-value accent-red" id="kpiCritical">—</span>
-          <span class="kpi-sub" id="kpiCriticalSub"></span>
+          <span class="kpi-label">Owner Reply Rate (1–2★)</span>
+          <span class="kpi-value accent-red" id="kpiReply">—</span>
+          <span class="kpi-sub" id="kpiReplySub"></span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">Featured Low-Star Signal</span>
-          <span class="kpi-value" id="kpiCorpus">—</span>
-          <span class="kpi-sub" id="kpiCorpusSub"></span>
+          <span class="kpi-label">5★ Low-Effort Noise</span>
+          <span class="kpi-value" id="kpiNoise">—</span>
+          <span class="kpi-sub" id="kpiNoiseSub"></span>
         </div>
       </div>
 
@@ -70,8 +70,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Regional Spread (Weighted Lifetime ★)</div>
-              <div class="card-subtitle">0.33★ spread: Mumbai (4.72★) &amp; Delhi NCR (4.61★) vs. Bengaluru (4.39★)</div>
+              <div class="card-title">90-Day Regional Rating vs. Lifetime ★</div>
+              <div class="card-subtitle">Bengaluru (4.15★, 17.8% 1–2★) trails Delhi NCR (4.52★) by 0.37★ and Mumbai (4.83★) by 0.68★</div>
             </div>
           </div>
           <div class="chart-wrap">
@@ -81,12 +81,12 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Outlet Format Breakdown (Weighted Lifetime ★)</div>
-              <div class="card-subtitle">3 of the 5 sub-4.2★ outlets sit in Bengaluru Tech Parks (n=20 stores)</div>
+              <div class="card-title">90-Day Severe 1–2★ Complaint Rate by Region (%)</div>
+              <div class="card-subtitle">Bengaluru generates 1.7× the severe complaint rate of Delhi NCR (17.8% vs. 10.7%)</div>
             </div>
           </div>
           <div class="chart-wrap">
-            <canvas id="chartFormatRating"></canvas>
+            <canvas id="chartRegionLow12"></canvas>
           </div>
         </div>
       </div>
@@ -95,19 +95,19 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Store Lifetime Rating Distribution (130 Outlets)</div>
-              <div class="card-subtitle">All 5 stores below 4.2★ are located in Bengaluru</div>
+              <div class="card-title">90-Day Owner Reply Rate on 1–2★ Complaints (%)</div>
+              <div class="card-subtitle">42.8% of severe 1–2★ reviews (115 / 269) received zero management reply</div>
             </div>
           </div>
           <div class="chart-wrap">
-            <canvas id="chartRatingHist"></canvas>
+            <canvas id="chartReplyRate"></canvas>
           </div>
         </div>
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Top Operational Failure Modes (n=201 Featured 1–3★ Reviews)</div>
-              <div class="card-subtitle">Fleet-wide aggregate (avg 1.5 low-star/store) · Click any bar for quotes</div>
+              <div class="card-title">Top Operational Failure Modes (n=236 Written 90-Day 1–3★)</div>
+              <div class="card-subtitle">Fleet-wide aggregate · Click any bar to inspect verbatim anonymized reviews</div>
             </div>
           </div>
           <div class="chart-wrap">
@@ -119,8 +119,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Priority Intervention Watchlist</div>
-            <div class="card-subtitle">All Critical outlets plus high-volume legacy stores (≥1,500 reviews at ≤4.3★) · Theme tags show raw keyword flags on n≤5 featured reviews/store</div>
+            <div class="card-title">Monday-Morning Intervention Watchlist (Critical Outlets)</div>
+            <div class="card-subtitle">Outlets with 90-day avg ≤3.6★, ≥33% severe 1–2★ share, or lifetime rating &lt;4.2★ · Click Reviews to inspect</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -129,11 +129,11 @@
               <tr>
                 <th>Outlet</th>
                 <th>Format</th>
+                <th class="num">90d Avg ★</th>
                 <th class="num">Lifetime ★</th>
-                <th class="num">Reviews</th>
-                <th class="num">1–2★ Featured</th>
-                <th>Status</th>
-                <th>Top Operational Themes</th>
+                <th class="num">90d 1–2★</th>
+                <th class="num">1–2★ Replied</th>
+                <th>Top Flags (Raw n)</th>
                 <th class="num">Action</th>
               </tr>
             </thead>
@@ -148,7 +148,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Complete 130-Outlet Census</div>
+            <div class="card-title">Complete 130-Outlet Census (Lifetime + 90-Day Chronological)</div>
             <div class="card-subtitle" id="storesCountLabel">Loading stores…</div>
           </div>
         </div>
@@ -170,11 +170,11 @@
                 <th class="sortable" data-sort="short_name">Outlet ↕</th>
                 <th class="sortable" data-sort="region">Region ↕</th>
                 <th class="sortable" data-sort="format">Format ↕</th>
-                <th class="num sortable" data-sort="google_rating">Rating ↕</th>
-                <th class="num sortable" data-sort="google_review_count">Reviews ↕</th>
-                <th class="num sortable" data-sort="featured_low13_count">1–3★ Sample ↕</th>
+                <th class="num sortable" data-sort="r90_avg_rating">90d ★ ↕</th>
+                <th class="num sortable" data-sort="google_rating">Life ★ ↕</th>
+                <th class="num sortable" data-sort="google_review_count">Life Revs ↕</th>
+                <th class="num sortable" data-sort="r90_low12_pct">90d 1–2★ ↕</th>
                 <th class="sortable" data-sort="risk_tier">Status ↕</th>
-                <th>Top Themes</th>
                 <th class="num">Links</th>
               </tr>
             </thead>
@@ -187,13 +187,13 @@
     <!-- TAB 3: OPERATIONAL THEMES -->
     <section id="tab-themes" class="tab-panel">
       <div class="method-callout">
-        <strong>Why Region &amp; Format Aggregation (Not Per-Store Theme Charts):</strong> The diagnostic corpus contains <strong>201 low-star reviews across 130 stores (avg 1.5/store)</strong>, selected by Google Places for relevance rather than chronological randomness. Per-store theme percentages on 1–2 reviews would be statistical noise, so themes are aggregated here by <strong>Region</strong> and <strong>Format</strong>.
+        <strong>Why Region &amp; Format Aggregation (Not Per-Store Theme Charts):</strong> Across the 1,993 newest 90-day reviews, <strong>323 are 1–3★ (236 with written text ≥15 chars)</strong>—averaging <strong>2.5 low-star reviews per store</strong>. Per-store theme percentages on 2–3 reviews would be statistical noise, so themes are aggregated here by <strong>Region</strong> and <strong>Format</strong>.
       </div>
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Operational Failure Taxonomy (201 Low-Star Featured Reviews)</div>
-            <div class="card-subtitle">Deterministic regex classification · Reviews may carry multiple tags · Click any bar to view quotes</div>
+            <div class="card-title">Operational Failure Taxonomy (n=236 Written 90-Day 1–3★ Reviews)</div>
+            <div class="card-subtitle">Deterministic regex classification (77.1% coverage) · Reviews may carry multiple tags · Click any bar for quotes</div>
           </div>
         </div>
         <div class="chart-wrap tall">
@@ -204,7 +204,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Regional Theme Heatmap (1–3★ Featured Mentions)</div>
+            <div class="card-title">Regional Theme Heatmap (90-Day 1–3★ Mentions)</div>
             <div class="card-subtitle">Count of low-star reviews mentioning each operational theme by region</div>
           </div>
         </div>
@@ -219,7 +219,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Outlet Format Theme Heatmap (1–3★ Featured Mentions)</div>
+            <div class="card-title">Outlet Format Theme Heatmap (90-Day 1–3★ Mentions)</div>
             <div class="card-subtitle">Comparing operational friction across Tech Park / Campus, High Street, and Mall / Food Court</div>
           </div>
         </div>
@@ -235,12 +235,12 @@
     <!-- TAB 4: EVIDENCE FEED -->
     <section id="tab-evidence" class="tab-panel">
       <div class="method-callout">
-        <strong>Relevance-Ranked Sample:</strong> These 201 anonymized 1–3★ reviews come from Google Places API v1 featured reviews (5/store across all 130 stores, avg 1.5 low-star/store). They represent high-salience customer complaints surfaced by Google, not a chronological 90-day census.
+        <strong>90-Day Chronological Feed:</strong> All <strong>323 low-star (1–3★) reviews</strong> pulled newest-first since <code>2026-09-20</code> across 130/130 stores (with owner-reply status). Filter by <em>Unanswered Only</em> to see the 115 severe 1–2★ complaints that received no management reply.
       </div>
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Anonymized Low-Star Evidence Feed (1–3★)</div>
+            <div class="card-title">Anonymized 90-Day Low-Star Evidence Feed (1–3★)</div>
             <div class="card-subtitle" id="evCountLabel">Loading evidence…</div>
           </div>
           <button class="btn" id="evReset">Reset Filters</button>
@@ -256,6 +256,11 @@
             <option value="2">2★ Only</option>
             <option value="3">3★ Only</option>
           </select>
+          <select id="evReply" class="select">
+            <option value="ALL">All Reply States</option>
+            <option value="NO">Unanswered Only</option>
+            <option value="YES">Owner Replied</option>
+          </select>
           <select id="evStore" class="select"></select>
         </div>
         <div class="evidence-list" id="evidenceList"></div>
@@ -263,7 +268,7 @@
     </section>
 
     <footer class="footer">
-      <div><strong>Methodology &amp; Data Integrity:</strong> 100% real public data, zero simulated records. All 137 official outlets were collected from <code>californiaburrito.in/getLocation.php</code> and matched to Google Maps via Google Places API (New), yielding <strong>130 active rated outlets</strong> (92,447 lifetime reviews; 1 permanently closed and 6 duplicate listings excluded). Diagnostic text analysis uses Google Places API v1 featured reviews (5/store across all 130 stores = 650 reviews, including 201 low-star 1–3★ reviews). Because Google Places returns featured/most-relevant reviews rather than a chronological full scrape, theme shares represent featured-review diagnostic signal rather than a chronological rate.</div>
+      <div><strong>Methodology &amp; Data Integrity:</strong> 100% real public data, zero simulated records. All 137 official outlets were collected from <code>californiaburrito.in/getLocation.php</code> and matched to Google Maps via Google Places API (New), yielding <strong>130 active rated outlets</strong> (92,447 lifetime reviews; 1 permanently closed and 6 duplicate listings excluded). Newest 90-day chronological reviews (1,993 reviews since <code>2026-09-20</code> across 130/130 stores, avg 15.3/store) were collected via Apify <code>compass/google-maps-reviews-scraper</code> with <code>reviewsSort="newest"</code> and <code>personalData=false</code>.</div>
       <div><strong>Privacy &amp; Disclaimer:</strong> Independent public-data audit built by Lakshay Papneja (<code>lakshaypapneja6@gmail.com</code>). Not affiliated with, sponsored by, or endorsed by Burrito Restaurants Pvt. Ltd. (California Burrito). Zero reviewer names, user IDs, profile URLs, avatars, or personal identifiers are stored or displayed.</div>
     </footer>
   </main>
