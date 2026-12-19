@@ -69,34 +69,32 @@ function renderHeaderAndHero(d) {
 
   const blr = d.regional_breakdown.find((r) => r.region === 'Bengaluru');
   const ncr = d.regional_breakdown.find((r) => r.region === 'Delhi NCR');
-  const techPark = d.format_breakdown.find((f) => f.format === 'Tech Park / Campus');
-  const mall = d.format_breakdown.find((f) => f.format === 'Mall / Food Court');
+  const bom = d.regional_breakdown.find((r) => r.region === 'Mumbai');
+  const expansionStores = d.meta.total_active_stores - blr.store_count;
   const topTheme = d.themes[0];
   const secondTheme = d.themes[1];
+  const spread = (bom.weighted_rating - blr.weighted_rating).toFixed(2);
+  const avgLowPerStore = (d.kpis.featured_low13_count / d.meta.total_active_stores).toFixed(1);
 
   document.getElementById('heroHeadline').textContent =
-    `Your ${d.kpis.weighted_lifetime_rating}★ Brand Rating Hides Home-Market & Tech-Park Drift`;
+    `Embassy Tech Village Sits at 3.8★ (786 Reviews) — and Bengaluru Holds All 5 Sub-4.2★ Outlets`;
 
   document.getElementById('heroSummary').innerHTML = `
-    Across all <strong>${d.meta.total_active_stores} active California Burrito outlets</strong> (${d.meta.total_lifetime_reviews.toLocaleString()} lifetime Google Maps reviews),
-    home market <strong>Bengaluru (${blr.store_count} stores, ${blr.weighted_rating}★)</strong> holds <strong>100% of sub-4.2★ stores (${blr.stores_below_42}/${d.kpis.stores_below_42})</strong> and trails newer markets like
-    <strong>Delhi NCR (${ncr.weighted_rating}★, 0 below 4.2★)</strong> and <strong>Pune (4.60★)</strong>.
-    By format, <strong>Tech Park / Campus outlets (${techPark.weighted_rating}★)</strong> lag <strong>Mall / Food Court (${mall.weighted_rating}★)</strong> by ${(mall.weighted_rating - techPark.weighted_rating).toFixed(2)}★.
-    In the 130-store featured diagnostic sample (${d.kpis.featured_low13_count} low-star reviews), <strong>${topTheme.label} (${topTheme.pct_of_low13}%)</strong> and
-    <strong>${secondTheme.label} (${secondTheme.pct_of_low13}%)</strong> lead operational friction.
+    While all <strong>${expansionStores} expansion outlets</strong> across Delhi NCR, Hyderabad, Chennai, Pune, and Mumbai have <strong>zero stores below 4.2★</strong> (a <strong>${spread}★ regional spread</strong> from Mumbai at <strong>${bom.weighted_rating}★</strong> and Delhi NCR at <strong>${ncr.weighted_rating}★</strong> down to Bengaluru at <strong>${blr.weighted_rating}★</strong>), <strong>100% of sub-4.2★ outlets (${blr.stores_below_42}/${d.kpis.stores_below_42})</strong> sit in Bengaluru—led by <strong>Embassy Tech Village (3.8★ across 786 reviews)</strong> and <strong>Banashankari (3.8★ across 118 reviews)</strong>.
+    Across the 650-review featured corpus (<strong>n=${d.kpis.featured_low13_count}</strong> low-star reviews, avg <strong>${avgLowPerStore}/store</strong>), <strong>${topTheme.label} (${topTheme.pct_of_low13}%)</strong> and <strong>${secondTheme.label} (${secondTheme.pct_of_low13}%)</strong> dominate complaints—one a store-floor service failure, the other a deliberate margin trade-off.
   `;
 
   document.getElementById('kpiFleet').textContent = d.meta.total_active_stores;
-  document.getElementById('kpiFleetSub').textContent = `${d.meta.regions_count} regions · ${d.meta.cities_count} cities · ${d.meta.total_lifetime_reviews.toLocaleString()} reviews`;
+  document.getElementById('kpiFleetSub').textContent = `${d.meta.regions_count} regions · ${d.meta.cities_count} cities · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime reviews`;
 
-  document.getElementById('kpiRating').textContent = `${d.kpis.weighted_lifetime_rating}★`;
-  document.getElementById('kpiRatingSub').textContent = `Median ${d.kpis.median_store_rating}★ · Bengaluru ${blr.weighted_rating}★ vs NCR ${ncr.weighted_rating}★`;
+  document.getElementById('kpiRating').textContent = `${spread}★ Spread`;
+  document.getElementById('kpiRatingSub').textContent = `Mumbai ${bom.weighted_rating}★ & NCR ${ncr.weighted_rating}★ vs. Bengaluru ${blr.weighted_rating}★ (Fleet ${d.kpis.weighted_lifetime_rating}★)`;
 
-  document.getElementById('kpiCritical').textContent = `${d.kpis.critical_stores_count} Critical`;
-  document.getElementById('kpiCriticalSub').textContent = `${d.kpis.stores_below_42} below 4.2★ (all in BLR) · ${d.kpis.watch_stores_count} Watch`;
+  document.getElementById('kpiCritical').textContent = `${d.kpis.stores_below_42} Below 4.2★`;
+  document.getElementById('kpiCriticalSub').textContent = `All 5 in Bengaluru (0/78 in expansion) · ${d.kpis.critical_stores_count} Critical total`;
 
-  document.getElementById('kpiCorpus').textContent = `${d.kpis.featured_low13_count} / ${d.meta.total_featured_reviews}`;
-  document.getElementById('kpiCorpusSub').textContent = `${d.kpis.featured_low12_count} severe 1–2★ · ${d.kpis.featured_theme_coverage_pct}% tagged across 8 themes`;
+  document.getElementById('kpiCorpus').textContent = `n=${d.kpis.featured_low13_count} (1–3★)`;
+  document.getElementById('kpiCorpusSub').textContent = `Avg ${avgLowPerStore}/store (5 featured/store) · ${d.kpis.featured_low12_count} severe 1–2★ · ${d.kpis.featured_theme_coverage_pct}% tagged`;
 }
 
 function renderOverviewCharts(d) {
