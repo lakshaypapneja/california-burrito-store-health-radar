@@ -372,17 +372,15 @@ function main() {
   );
   const r90AvgOverall = reviews.length ? round(reviews.reduce((a, r) => a + r.rating, 0) / reviews.length, 2) : null;
 
-  // Priority watchlist: ranked on a two-leg composite (lifetime rating + 90-day delta vs lifetime)
-  // so no outlet is ordered on a single review inside the 15-review cap.
+  // Priority watchlist: ALL Critical stores (no silent slice) ranked on a two-leg composite
+  // (lifetime rating + 90-day delta vs lifetime) so no outlet is ordered on a single review.
   const priorityWatchlist = enrichedStores
     .filter((s) => s.risk_tier === 'Critical')
     .sort((a, b) => {
-      // Lower score = higher priority: combines lifetime weakness (<4.5) + negative 90d delta
       const scoreA = (a.google_rating - 4.5) * 1.4 + Math.min(0, a.r90_delta ?? 0) * 0.8;
       const scoreB = (b.google_rating - 4.5) * 1.4 + Math.min(0, b.r90_delta ?? 0) * 0.8;
       return scoreA - scoreB || b.google_review_count - a.google_review_count;
-    })
-    .slice(0, 15);
+    });
 
   const citiesCount = new Set(enrichedStores.map((s) => s.city)).size;
   const statesCount = new Set(enrichedStores.map((s) => s.state)).size;

@@ -71,7 +71,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">90-Day Regional Rating vs. Lifetime ★</div>
-              <div class="card-subtitle">Bengaluru (4.15★, 17.8% 1–2★) trails Delhi NCR (4.52★) by 0.37★ and Mumbai (4.83★) by 0.68★</div>
+              <div class="card-subtitle">Bengaluru (4.15★, 52 outlets, 17.8% 1–2★) trails Delhi NCR (4.52★, 29 outlets) by 0.37★</div>
             </div>
           </div>
           <div class="chart-wrap">
@@ -96,7 +96,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">90-Day Owner Reply Rate on 1–2★ Complaints (%)</div>
-              <div class="card-subtitle">42.8% of severe 1–2★ reviews (115 / 269) received zero management reply</div>
+              <div class="card-subtitle">Pune replies to just 20.0% (2/10 across 8 outlets; 4/6 complaining stores at 0%) vs. 55.3%–71.9% in every other major region</div>
             </div>
           </div>
           <div class="chart-wrap">
@@ -119,8 +119,15 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Inspection Watchlist (Prompt to Look — Not a Final Verdict)</div>
-            <div class="card-subtitle">Only outlets with <strong>n ≥ 10</strong> recent 90-day reviews qualify (lower-volume stores are bucketed as <em>Insufficient Recent Data</em>). Because each outlet is capped at 15 newest reviews (where 1 review shifts the mean by ~0.2★), outlets are prioritized using a two-leg signal: <strong>Lifetime ★ (full count)</strong> plus <strong>90-Day Δ</strong>.</div>
+            <div class="card-title" id="watchlistTitle">Inspection Watchlist — All 17 Critical Outlets (Prompt to Look, Not a Final Verdict)</div>
+            <div class="card-subtitle">
+              <strong>Reproducible Tier Cut-Offs:</strong>
+              <code>Insufficient Recent Data</code> = <code>n &lt; 10</code> recent 90-day reviews (2 outlets).
+              <code>Critical</code> (<code>n ≥ 10</code>) = <code>Lifetime ★ &lt; 4.2</code> <strong>OR</strong> <code>90d Avg ≤ 3.60★</code> <strong>OR</strong> <code>90d 1–2★ Share ≥ 33.0%</code> (note: <em>Luxor Food Court, Bagmane Capital</em> qualifies on <code>Lifetime 4.1★ &lt; 4.2</code> alone despite only 1/15 recent 1–2★).
+              <code>Watch</code> (<code>n ≥ 10</code>) = <code>Lifetime ★ ≤ 4.3</code> <strong>OR</strong> <code>90d Avg ≤ 4.00★</code> <strong>OR</strong> <code>90d 1–2★ Share ≥ 20.0%</code>.
+              <code>Healthy</code> = remaining <code>n ≥ 10</code> outlets.
+              Ordered by two-leg composite (<strong>Lifetime ★</strong> + <strong>90-Day Δ</strong>); because each store is capped at 15–20 reviews (~0.2★/review), treat this list as a prompt to audit, not a verdict.
+            </div>
           </div>
         </div>
         <div class="table-wrap">

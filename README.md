@@ -8,10 +8,15 @@ Zero build step, zero backend, zero synthetic data — hosted on GitHub Pages.
 
 > **Disclaimer:** Independent public-data audit built by Lakshay Papneja (`lakshaypapneja6@gmail.com`). Not affiliated with, sponsored by, or endorsed by Burrito Restaurants Pvt. Ltd. (California Burrito). Zero reviewer names, user IDs, profile URLs, avatars, or personal identifiers are stored.
 
-## Core Finding — "42.8% of Severe 1–2★ Reviews (115 of 269) Got Zero Management Reply — While Bengaluru Runs 17.8% Severe Complaints" (`2026-12-19`)
+## Core Finding — "42.8% of Severe 1–2★ Reviews (115 of 269) Got Zero Reply — With Pune at Just 20% Across 8 Outlets" (`2026-12-19`)
 
-- **Cap-Independent CX Gap (Act on This Week):** Across **269 severe 1–2★ reviews** in the last 90 days, management replied to **154 (57.2%)** — leaving **115 severe complaints (42.8%) completely unanswered** (including `63/141` in Bengaluru and `8/10` in Pune). This finding does not depend on the 15-review per-store scrape cap.
-- **Defensible 90-Day Regional Spread (0.37★–0.68★):** Over the last 90 days, **Bengaluru averages 4.15★ (`n=791`, `17.8%` severe 1–2★)** — trailing **Delhi NCR (4.52★, `n=450`, `10.7%` 1–2★)** by **0.37★**, **Pune (4.57★, `n=120`, `8.3%` 1–2★)** by **0.42★**, and **Mumbai (4.83★, `n=30`, `3.3%` 1–2★)** by **0.68★**. On lifetime ratings (92,447 reviews), Bengaluru holds **all 5 sub-4.2★ stores** while all 78 expansion outlets have zero.
+- **Cap-Independent CX Gap & Regional Reply Breakdown:** Across **269 severe 1–2★ reviews** in the last 90 days, management replied to **154 (57.2%)** — leaving **115 severe complaints (42.8%) completely unanswered**. The sharpest regional gap is **Pune (`2/10 = 20.0%` replied across 8 outlets and 120 reviews; 4 of 6 complaining Pune outlets at 0%)**, compared to **55.3%–71.9%** in every other major region (Chennai `71.9%`, Delhi NCR `60.4%`, Hyderabad `59.5%`, Bengaluru `55.3%`). Neither the fleet-wide unanswered rate nor Pune's regional gap depends on the 15-review per-store scrape cap.
+- **Defensible 90-Day Regional Spread (`0.37★` on Well-Sampled Hubs):** Over the last 90 days, **Bengaluru averages 4.15★ (`52` outlets, `n=791`, `17.8%` severe 1–2★)** — trailing **Delhi NCR (4.52★, `29` outlets, `n=450`, `10.7%` 1–2★)** by **0.37★**, alongside **Pune (4.57★, `8` outlets, `n=120`, `8.3%`)** and **Mumbai (4.83★, `2` outlets, `n=30`)**. On lifetime ratings (92,447 reviews), Bengaluru holds **all 5 sub-4.2★ stores** while all 78 expansion outlets have zero.
+- **Reproducible Tier Cut-Offs (All 17 Critical Outlets Shown in Watchlist):**
+  - `Insufficient Recent Data`: `n < 10` recent 90-day reviews (`2` outlets: Pritech Park `n=1`, Goldman Sachs Campus `n=6`).
+  - `Critical` (`n ≥ 10`, `17` outlets — all 17 shown in the Watchlist with zero truncation): `Lifetime ★ < 4.2` **OR** `90d Avg ≤ 3.60★` **OR** `90d 1–2★ Share ≥ 33.0%` *(note: Luxor Food Court, Bagmane Capital qualifies on `Lifetime 4.1★ < 4.2` alone despite only `1/15` recent 1–2★ reviews)*.
+  - `Watch` (`n ≥ 10`, `31` outlets): `Lifetime ★ ≤ 4.3` **OR** `90d Avg ≤ 4.00★` **OR** `90d 1–2★ Share ≥ 20.0%`.
+  - `Healthy` (`n ≥ 10`, `80` outlets): all remaining outlets.
 - **Service Failure + Margin Trade-Off (`n=236` Written 90-Day 1–3★ Complaints, 77.1% Tagged):**
   1. **Staff Attitude & Service Speed:** `n=103` (**43.6%** of written 1–3★; 94 severe 1–2★) — a store-floor service problem
   2. **Portion Skimping & Value:** `n=49` (**20.8%**; 45 severe 1–2★) — a deliberate margin/scooping trade-off

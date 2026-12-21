@@ -4,7 +4,7 @@
     "legal_entity": "Burrito Restaurants Pvt. Ltd.",
     "snapshot_date": "2026-12-19",
     "cutoff_date": "2026-09-20",
-    "generated_at": "2026-12-21T06:25:49.451Z",
+    "generated_at": "2026-12-21T06:31:33.438Z",
     "official_listed_stores": 137,
     "total_active_stores": 130,
     "excluded_closed": 1,
@@ -956,6 +956,74 @@
         },
         {
           "id": "food_quality_freshness",
+          "count": 1
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
+      "store_code": "CB-BLR-048",
+      "name": "California Burrito Mexican Kitchen @ Nexus Vega City",
+      "short_name": "Nexus Vega City",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "Mall / Food Court",
+      "address": "Nexus Vega City Mall, Food Court, Dollar Layout, BTM 2nd Stage, BTM Layout, Bengaluru, Karnataka 560076",
+      "lat": 12.9076328,
+      "lng": 77.6009478,
+      "google_rating": 4.6,
+      "google_review_count": 224,
+      "google_maps_url": "https://maps.google.com/?cid=8242554915116137550&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.67,
+      "r90_delta": -0.93,
+      "r90_low13_count": 5,
+      "r90_low12_count": 5,
+      "r90_low12_pct": 33.3,
+      "r90_reply12_count": 0,
+      "r90_reply12_pct": 0,
+      "top_themes": [
+        {
+          "id": "staff_service",
+          "count": 3
+        },
+        {
+          "id": "order_accuracy",
+          "count": 2
+        },
+        {
+          "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
+      "store_code": "CB-BLR-046",
+      "name": "California Burrito Mexican Kitchen @ Luxor Food Court, Bagmane Capital",
+      "short_name": "Luxor Food Court, Bagmane Capital",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "Tech Park / Campus",
+      "address": "BAGMANE CAPITAL (CAP)-UNIT NO-5 & 6, LUXOR FOOD COURT,OUTER RING ROAD, , Mahadevapura, B.B.M.P East, Karnataka-560048",
+      "lat": 12.9846855,
+      "lng": 77.70344659999999,
+      "google_rating": 4.1,
+      "google_review_count": 37,
+      "google_maps_url": "https://maps.google.com/?cid=2786667529946696571&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 4.67,
+      "r90_delta": 0.57,
+      "r90_low13_count": 1,
+      "r90_low12_count": 1,
+      "r90_low12_pct": 6.7,
+      "r90_reply12_count": 0,
+      "r90_reply12_pct": 0,
+      "top_themes": [
+        {
+          "id": "staff_service",
           "count": 1
         }
       ],

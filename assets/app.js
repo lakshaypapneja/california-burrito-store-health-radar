@@ -66,32 +66,31 @@ function renderHeaderAndHero(d) {
 
   const blr = d.regional_breakdown.find((r) => r.region === 'Bengaluru');
   const ncr = d.regional_breakdown.find((r) => r.region === 'Delhi NCR');
-  const bom = d.regional_breakdown.find((r) => r.region === 'Mumbai');
+  const pnq = d.regional_breakdown.find((r) => r.region === 'Pune');
   const topTheme = d.themes[0];
   const secondTheme = d.themes[1];
   const spread90Ncr = (ncr.r90_avg_rating - blr.r90_avg_rating).toFixed(2);
-  const spread90Bom = (bom.r90_avg_rating - blr.r90_avg_rating).toFixed(2);
   const unanswered12 = d.kpis.r90_low12_count - d.kpis.r90_reply_12_count;
   const unansweredPct = (100 - d.kpis.r90_reply_12_pct).toFixed(1);
 
   document.getElementById('heroHeadline').textContent =
-    `${unansweredPct}% of Severe 1–2★ Reviews (${unanswered12} of ${d.kpis.r90_low12_count}) Got Zero Management Reply — While Bengaluru Runs ${blr.r90_low12_pct}% Severe Complaints`;
+    `${unansweredPct}% of Severe 1–2★ Reviews (${unanswered12} of ${d.kpis.r90_low12_count}) Got Zero Reply — With Pune at Just ${pnq.r90_reply12_pct}% Across ${pnq.store_count} Outlets`;
 
   document.getElementById('heroSummary').innerHTML = `
     Across <strong>${d.meta.total_90d_reviews.toLocaleString()} newest 90-day Google Maps reviews</strong> spanning <strong>all ${d.meta.total_active_stores} active outlets</strong> (<strong>capped at 15 per store</strong>; 20/store on 15 probe stores),
-    <strong>${unanswered12} of ${d.kpis.r90_low12_count} severe 1–2★ complaints (${unansweredPct}%) received no owner response</strong>—a CX gap independent of the per-store sample cap.
-    At the regional level, <strong>Bengaluru averages ${blr.r90_avg_rating}★ (${blr.r90_low12_pct}% severe 1–2★, n=${blr.r90_reviews})</strong>, trailing <strong>Delhi NCR (${ncr.r90_avg_rating}★, ${ncr.r90_low12_pct}% 1–2★)</strong> by <strong>${spread90Ncr}★</strong> and <strong>Mumbai (${bom.r90_avg_rating}★)</strong> by <strong>${spread90Bom}★</strong>, and holds all 5 lifetime sub-4.2★ stores (0/78 in expansion cities).
+    <strong>${unanswered12} of ${d.kpis.r90_low12_count} severe 1–2★ complaints (${unansweredPct}%) received no owner response</strong>—a cap-independent CX gap sharpest in <strong>Pune (${pnq.r90_reply12_count}/${pnq.r90_low12} = ${pnq.r90_reply12_pct}% across ${pnq.store_count} outlets, 4 of 6 complaining stores at 0%)</strong> versus <strong>55.3%–71.9%</strong> in every other major region.
+    On ratings, <strong>Bengaluru averages ${blr.r90_avg_rating}★ (${blr.store_count} outlets, ${blr.r90_low12_pct}% severe 1–2★, n=${blr.r90_reviews})</strong>, trailing <strong>Delhi NCR (${ncr.r90_avg_rating}★, ${ncr.store_count} outlets, ${ncr.r90_low12_pct}% 1–2★, n=${ncr.r90_reviews})</strong> by <strong>${spread90Ncr}★</strong>, and holds all 5 lifetime sub-4.2★ stores (0/78 in expansion cities).
     In written 90-day complaints (<strong>n=${d.kpis.r90_substantive_complaints}</strong>), <strong>${topTheme.label} (${topTheme.pct_of_substantive}%)</strong> and <strong>${secondTheme.label} (${secondTheme.pct_of_substantive}%)</strong> lead—one a store-floor service problem, the other a deliberate margin trade-off.
   `;
 
   document.getElementById('kpiReply').textContent = `${unansweredPct}%`;
-  document.getElementById('kpiReplySub').textContent = `${unanswered12}/${d.kpis.r90_low12_count} severe 1–2★ unanswered (${d.kpis.r90_reply_12_pct}% replied)`;
+  document.getElementById('kpiReplySub').textContent = `${unanswered12}/${d.kpis.r90_low12_count} severe 1–2★ unanswered · Pune at 20% (2/10) vs 55–72% elsewhere`;
 
-  document.getElementById('kpiSpread').textContent = `${spread90Ncr}★–${spread90Bom}★`;
-  document.getElementById('kpiSpreadSub').textContent = `90d avg: BLR ${blr.r90_avg_rating}★ vs NCR ${ncr.r90_avg_rating}★ / BOM ${bom.r90_avg_rating}★ (Fleet ${d.kpis.r90_avg_rating}★)`;
+  document.getElementById('kpiSpread').textContent = `${spread90Ncr}★ Gap`;
+  document.getElementById('kpiSpreadSub').textContent = `90d avg: Delhi NCR ${ncr.r90_avg_rating}★ (29 stores) vs Bengaluru ${blr.r90_avg_rating}★ (52 stores)`;
 
   document.getElementById('kpiLow12').textContent = `${d.kpis.r90_low12_pct}%`;
-  document.getElementById('kpiLow12Sub').textContent = `${d.kpis.r90_low12_count} severe 1–2★ (${d.kpis.r90_low13_count} total 1–3★) · BLR ${blr.r90_low12_pct}% vs NCR ${ncr.r90_low12_pct}%`;
+  document.getElementById('kpiLow12Sub').textContent = `${d.kpis.r90_low12_count} severe 1–2★ (${d.kpis.critical_stores_count} Critical outlets, all shown below)`;
 
   document.getElementById('kpiNoise').textContent = `${d.kpis.r90_low_effort_5_pct}% of all reviews`;
   document.getElementById('kpiNoiseSub').textContent = `${d.kpis.r90_blank_5_count} blank + ${d.kpis.r90_short_5_count} ≤5-word 5★ reviews out of ${d.meta.total_90d_reviews.toLocaleString()} total`;
@@ -238,6 +237,8 @@ function renderOverviewCharts(d) {
 }
 
 function renderWatchlist(d) {
+  document.getElementById('watchlistTitle').textContent =
+    `Inspection Watchlist — All ${d.priority_watchlist.length} Critical Outlets (Prompt to Look, Not a Final Verdict)`;
   const tbody = document.getElementById('watchlistBody');
   tbody.innerHTML = d.priority_watchlist
     .map((s) => {
