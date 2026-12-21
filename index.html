@@ -40,28 +40,28 @@
       </div>
 
       <div class="method-callout">
-        <strong>Visible Methodology Note (90-Day Cap &amp; Per-Store n):</strong> Lifetime ratings cover a <strong>100% census</strong> of 130 active outlets (92,447 reviews). The 90-day corpus pulls <strong>1,993 newest chronological reviews</strong> (since <code>2026-09-20</code>) across <strong>130/130 stores</strong> (avg <strong>15.3/store</strong>; capped at 15/store for 115 stores and 20/store for 15 probe stores). Weekly trendlines are intentionally excluded to avoid per-store cap artefacts, and theme shares are aggregated to <strong>Region &amp; Format</strong> (not per-store %) because individual stores average 2.5 low-star reviews.
+        <strong>Visible Methodology Note (15-Review Cap &amp; Per-Store n):</strong> Lifetime ratings cover a <strong>100% census</strong> of 130 active outlets (92,447 reviews). The 90-day corpus pulls <strong>1,993 newest chronological reviews</strong> (since <code>2026-09-20</code>) across <strong>130/130 stores</strong>, <strong>capped at 15 newest reviews per store</strong> (20/store on 15 probe stores)—this is a scrape cap, not natural quarterly store volume. Weekly trendlines are intentionally excluded to avoid cap artefacts, and theme shares are aggregated to <strong>Region &amp; Format</strong> (not per-store %) because individual stores average 2.5 low-star reviews.
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <span class="kpi-label">90-Day Regional Spread</span>
-          <span class="kpi-value accent-red" id="kpiSpread">—</span>
-          <span class="kpi-sub" id="kpiSpreadSub"></span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">90-Day Severe 1–2★ Rate</span>
-          <span class="kpi-value accent-amber" id="kpiLow12">—</span>
-          <span class="kpi-sub" id="kpiLow12Sub"></span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Owner Reply Rate (1–2★)</span>
+          <span class="kpi-label">Unanswered Severe 1–2★</span>
           <span class="kpi-value accent-red" id="kpiReply">—</span>
           <span class="kpi-sub" id="kpiReplySub"></span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">5★ Low-Effort Noise</span>
-          <span class="kpi-value" id="kpiNoise">—</span>
+          <span class="kpi-label">90-Day Regional Spread</span>
+          <span class="kpi-value accent-amber" id="kpiSpread">—</span>
+          <span class="kpi-sub" id="kpiSpreadSub"></span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">90-Day Severe 1–2★ Rate</span>
+          <span class="kpi-value accent-red" id="kpiLow12">—</span>
+          <span class="kpi-sub" id="kpiLow12Sub"></span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Low-Effort 5★ Noise</span>
+          <span class="kpi-value" style="font-size:21px;line-height:1.25" id="kpiNoise">—</span>
           <span class="kpi-sub" id="kpiNoiseSub"></span>
         </div>
       </div>
@@ -119,8 +119,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <div class="card-title">Monday-Morning Intervention Watchlist (Critical Outlets)</div>
-            <div class="card-subtitle">Outlets with 90-day avg ≤3.6★, ≥33% severe 1–2★ share, or lifetime rating &lt;4.2★ · Click Reviews to inspect</div>
+            <div class="card-title">Inspection Watchlist (Prompt to Look — Not a Final Verdict)</div>
+            <div class="card-subtitle">Because each outlet is capped at 15 newest reviews (where 1 review moves the 90-day mean by ~0.2★), outlets are prioritized using a two-leg signal: <strong>Lifetime ★ (full review count)</strong> plus <strong>90-Day Δ vs. Lifetime</strong>. Treat this list as a prompt to audit on Monday, not a single-sample ranking.</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -129,11 +129,11 @@
               <tr>
                 <th>Outlet</th>
                 <th>Format</th>
-                <th class="num">90d Avg ★</th>
                 <th class="num">Lifetime ★</th>
+                <th class="num">90d ★ (Cap n)</th>
+                <th class="num">90d Δ</th>
                 <th class="num">90d 1–2★</th>
                 <th class="num">1–2★ Replied</th>
-                <th>Top Flags (Raw n)</th>
                 <th class="num">Action</th>
               </tr>
             </thead>
@@ -268,7 +268,7 @@
     </section>
 
     <footer class="footer">
-      <div><strong>Methodology &amp; Data Integrity:</strong> 100% real public data, zero simulated records. All 137 official outlets were collected from <code>californiaburrito.in/getLocation.php</code> and matched to Google Maps via Google Places API (New), yielding <strong>130 active rated outlets</strong> (92,447 lifetime reviews; 1 permanently closed and 6 duplicate listings excluded). Newest 90-day chronological reviews (1,993 reviews since <code>2026-09-20</code> across 130/130 stores, avg 15.3/store) were collected via Apify <code>compass/google-maps-reviews-scraper</code> with <code>reviewsSort="newest"</code> and <code>personalData=false</code>.</div>
+      <div><strong>Methodology &amp; Data Integrity:</strong> 100% real public data, zero simulated records. All 137 official outlets were collected from <code>californiaburrito.in/getLocation.php</code> and matched to Google Maps via Google Places API (New), yielding <strong>130 active rated outlets</strong> (92,447 lifetime reviews; 1 permanently closed and 6 duplicate listings excluded). Newest 90-day chronological reviews (1,993 reviews since <code>2026-09-20</code> across 130/130 stores, capped at 15/store for 115 stores and 20/store for 15 probe stores) were collected via Apify <code>compass/google-maps-reviews-scraper</code> with <code>reviewsSort="newest"</code> and <code>personalData=false</code>.</div>
       <div><strong>Privacy &amp; Disclaimer:</strong> Independent public-data audit built by Lakshay Papneja (<code>lakshaypapneja6@gmail.com</code>). Not affiliated with, sponsored by, or endorsed by Burrito Restaurants Pvt. Ltd. (California Burrito). Zero reviewer names, user IDs, profile URLs, avatars, or personal identifiers are stored or displayed.</div>
     </footer>
   </main>

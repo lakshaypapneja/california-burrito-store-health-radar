@@ -4,7 +4,7 @@
     "legal_entity": "Burrito Restaurants Pvt. Ltd.",
     "snapshot_date": "2026-12-19",
     "cutoff_date": "2026-09-20",
-    "generated_at": "2026-12-19T08:07:45.763Z",
+    "generated_at": "2026-12-21T06:23:01.153Z",
     "official_listed_stores": 137,
     "total_active_stores": 130,
     "excluded_closed": 1,
@@ -423,6 +423,44 @@
   ],
   "priority_watchlist": [
     {
+      "store_code": "CB-BLR-016",
+      "name": "California Burrito Mexican Grill @ ITPL Whitefield",
+      "short_name": "ITPL Whitefield",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "Tech Park / Campus",
+      "address": "California Burrito, ASCENDAS Park square mall, 4th floor ITPL, White field , Bangalore, Karnataka 560066",
+      "lat": 12.987096999999999,
+      "lng": 77.73669579999999,
+      "google_rating": 4.2,
+      "google_review_count": 1422,
+      "google_maps_url": "https://maps.google.com/?cid=10944542922121504163&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.13,
+      "r90_delta": -1.07,
+      "r90_low13_count": 7,
+      "r90_low12_count": 7,
+      "r90_low12_pct": 46.7,
+      "r90_reply12_count": 5,
+      "r90_reply12_pct": 71.4,
+      "top_themes": [
+        {
+          "id": "portion_value",
+          "count": 3
+        },
+        {
+          "id": "food_quality_freshness",
+          "count": 3
+        },
+        {
+          "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
       "store_code": "CB-BLR-039",
       "name": "California Burrito Mexican Kitchen @ Brookefield",
       "short_name": "Brookefield",
@@ -461,36 +499,62 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-016",
-      "name": "California Burrito Mexican Grill @ ITPL Whitefield",
-      "short_name": "ITPL Whitefield",
+      "store_code": "CB-BLR-010",
+      "name": "California Burrito Mexican Grill @ Embassy Tech Village",
+      "short_name": "Embassy Tech Village",
       "region": "Bengaluru",
       "city": "Bengaluru",
       "state": "Karnataka",
       "format": "Tech Park / Campus",
-      "address": "California Burrito, ASCENDAS Park square mall, 4th floor ITPL, White field , Bangalore, Karnataka 560066",
-      "lat": 12.987096999999999,
-      "lng": 77.73669579999999,
-      "google_rating": 4.2,
-      "google_review_count": 1422,
-      "google_maps_url": "https://maps.google.com/?cid=10944542922121504163&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 15,
-      "r90_avg_rating": 3.13,
-      "r90_delta": -1.07,
-      "r90_low13_count": 7,
-      "r90_low12_count": 7,
-      "r90_low12_pct": 46.7,
-      "r90_reply12_count": 5,
-      "r90_reply12_pct": 71.4,
+      "address": "Burrito Restaurants Pvt. Ltd., Embassy Tech Village, Block D, Food Court, Parcel 5, Ground Floor, Eco Space, Outer Ring Road, Bangalore, BBMP East (Karnataka) - 560001",
+      "lat": 12.9276538,
+      "lng": 77.6921701,
+      "google_rating": 3.8,
+      "google_review_count": 786,
+      "google_maps_url": "https://maps.google.com/?cid=15517253559269387624&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 14,
+      "r90_avg_rating": 3.5,
+      "r90_delta": -0.3,
+      "r90_low13_count": 5,
+      "r90_low12_count": 5,
+      "r90_low12_pct": 35.7,
+      "r90_reply12_count": 0,
+      "r90_reply12_pct": 0,
       "top_themes": [
         {
-          "id": "portion_value",
-          "count": 3
+          "id": "staff_service",
+          "count": 4
         },
         {
-          "id": "food_quality_freshness",
-          "count": 3
-        },
+          "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
+      "store_code": "CB-BLR-037",
+      "name": "California Burrito Mexican Kitchen @ Banashankari, Bangalore",
+      "short_name": "Banashankari, Bangalore",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "High Street / Standalone",
+      "address": "LTD,#1111,17THCROSS ROAD,30TH MAIN ROAD,NEARBY KIMSHOSPITAL,BANASHANKARI 2NDSTAGE,BASAVANAGUDI, Basavanagudi,B.B.M.P South, Karnataka-560070",
+      "lat": 12.9279225,
+      "lng": 77.56221959999999,
+      "google_rating": 3.8,
+      "google_review_count": 118,
+      "google_maps_url": "https://maps.google.com/?cid=12685406164998883929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.6,
+      "r90_delta": -0.2,
+      "r90_low13_count": 6,
+      "r90_low12_count": 4,
+      "r90_low12_pct": 26.7,
+      "r90_reply12_count": 0,
+      "r90_reply12_pct": 0,
+      "top_themes": [
         {
           "id": "staff_service",
           "count": 1
@@ -537,34 +601,30 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-HYD-003",
-      "name": "California Burrito Mexican Grill @ Ashoka Mall",
-      "short_name": "Ashoka Mall",
-      "region": "Hyderabad",
-      "city": "Hyderabad",
-      "state": "Telangana",
-      "format": "Mall / Food Court",
-      "address": "Ashoka One Mall, Unit -1(Kiosk), Third Floor Survey No:118 Moosapet ( Village) Kukatpally., Moosapet Circle No 23, Hyderabad, Telangana-500072",
-      "lat": 17.4795598,
-      "lng": 78.4173019,
-      "google_rating": 4.4,
-      "google_review_count": 563,
-      "google_maps_url": "https://maps.google.com/?cid=11869092939714628276&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 15,
-      "r90_avg_rating": 3.4,
-      "r90_delta": -1,
-      "r90_low13_count": 6,
-      "r90_low12_count": 6,
-      "r90_low12_pct": 40,
-      "r90_reply12_count": 4,
-      "r90_reply12_pct": 66.7,
+      "store_code": "CB-BLR-001",
+      "name": "California Burrito Goldman Sachs Campus",
+      "short_name": "Goldman Sachs Campus",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "Tech Park / Campus",
+      "address": "Goldman Sachs, Kalyani Tech park, kadubeesanahalli, Chandana, Bengaluru, Karnataka 560103",
+      "lat": 12.9370101,
+      "lng": 77.6890636,
+      "google_rating": 3.9,
+      "google_review_count": 21,
+      "google_maps_url": "https://maps.google.com/?cid=5094983041352674675&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 6,
+      "r90_avg_rating": 3.67,
+      "r90_delta": -0.23,
+      "r90_low13_count": 2,
+      "r90_low12_count": 2,
+      "r90_low12_pct": 33.3,
+      "r90_reply12_count": 0,
+      "r90_reply12_pct": 0,
       "top_themes": [
         {
-          "id": "food_quality_freshness",
-          "count": 1
-        },
-        {
-          "id": "staff_service",
+          "id": "hygiene_contamination",
           "count": 1
         }
       ],
@@ -609,68 +669,34 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-020",
-      "name": "California Burrito Mexican Grill @ Kanakpura",
-      "short_name": "Kanakpura",
-      "region": "Bengaluru",
-      "city": "Bengaluru",
-      "state": "Karnataka",
-      "format": "High Street / Standalone",
-      "address": "NO.220, GF 100FT ROAD, BALAJI HOUSE BUILDING CO-OPERATIVE SOCIETY LTD, VAJARAHALLI VILLAGE, WARD NO.198, UTTARAHALLI HOBLI, BANGALORE., R R Nagara, B.B.M.P West, Karnataka-560062",
-      "lat": 12.874698299999999,
-      "lng": 77.5389124,
-      "google_rating": 4.5,
-      "google_review_count": 1300,
-      "google_maps_url": "https://maps.google.com/?cid=8583637061653411501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "store_code": "CB-HYD-003",
+      "name": "California Burrito Mexican Grill @ Ashoka Mall",
+      "short_name": "Ashoka Mall",
+      "region": "Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "format": "Mall / Food Court",
+      "address": "Ashoka One Mall, Unit -1(Kiosk), Third Floor Survey No:118 Moosapet ( Village) Kukatpally., Moosapet Circle No 23, Hyderabad, Telangana-500072",
+      "lat": 17.4795598,
+      "lng": 78.4173019,
+      "google_rating": 4.4,
+      "google_review_count": 563,
+      "google_maps_url": "https://maps.google.com/?cid=11869092939714628276&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
       "r90_count": 15,
-      "r90_avg_rating": 3.47,
-      "r90_delta": -1.03,
+      "r90_avg_rating": 3.4,
+      "r90_delta": -1,
       "r90_low13_count": 6,
-      "r90_low12_count": 5,
-      "r90_low12_pct": 33.3,
-      "r90_reply12_count": 5,
-      "r90_reply12_pct": 100,
+      "r90_low12_count": 6,
+      "r90_low12_pct": 40,
+      "r90_reply12_count": 4,
+      "r90_reply12_pct": 66.7,
       "top_themes": [
         {
-          "id": "staff_service",
-          "count": 5
-        },
-        {
-          "id": "delivery_packaging",
+          "id": "food_quality_freshness",
           "count": 1
-        }
-      ],
-      "risk_tier": "Critical"
-    },
-    {
-      "store_code": "CB-BLR-010",
-      "name": "California Burrito Mexican Grill @ Embassy Tech Village",
-      "short_name": "Embassy Tech Village",
-      "region": "Bengaluru",
-      "city": "Bengaluru",
-      "state": "Karnataka",
-      "format": "Tech Park / Campus",
-      "address": "Burrito Restaurants Pvt. Ltd., Embassy Tech Village, Block D, Food Court, Parcel 5, Ground Floor, Eco Space, Outer Ring Road, Bangalore, BBMP East (Karnataka) - 560001",
-      "lat": 12.9276538,
-      "lng": 77.6921701,
-      "google_rating": 3.8,
-      "google_review_count": 786,
-      "google_maps_url": "https://maps.google.com/?cid=15517253559269387624&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 14,
-      "r90_avg_rating": 3.5,
-      "r90_delta": -0.3,
-      "r90_low13_count": 5,
-      "r90_low12_count": 5,
-      "r90_low12_pct": 35.7,
-      "r90_reply12_count": 0,
-      "r90_reply12_pct": 0,
-      "top_themes": [
-        {
-          "id": "staff_service",
-          "count": 4
         },
         {
-          "id": "portion_value",
+          "id": "staff_service",
           "count": 1
         }
       ],
@@ -715,6 +741,44 @@
       "risk_tier": "Critical"
     },
     {
+      "store_code": "CB-BLR-019",
+      "name": "California Burrito Mexican Grill @ JP Nagar",
+      "short_name": "JP Nagar",
+      "region": "Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "High Street / Standalone",
+      "address": "California Burrito,No. 287, 15th Cross, 5th Phase, Jp Nagar, Opp: HP Petrol pump, Bangalore, Karnataka 560078",
+      "lat": 12.9061197,
+      "lng": 77.59040809999999,
+      "google_rating": 4.3,
+      "google_review_count": 4136,
+      "google_maps_url": "https://maps.google.com/?cid=12764829726306538185&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.6,
+      "r90_delta": -0.7,
+      "r90_low13_count": 5,
+      "r90_low12_count": 4,
+      "r90_low12_pct": 26.7,
+      "r90_reply12_count": 4,
+      "r90_reply12_pct": 100,
+      "top_themes": [
+        {
+          "id": "food_quality_freshness",
+          "count": 2
+        },
+        {
+          "id": "hygiene_contamination",
+          "count": 1
+        },
+        {
+          "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
       "store_code": "CB-BLR-011",
       "name": "California Burrito Mexican Grill @ Esteem Mall Hebbal",
       "short_name": "Esteem Mall Hebbal",
@@ -749,68 +813,34 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-037",
-      "name": "California Burrito Mexican Kitchen @ Banashankari, Bangalore",
-      "short_name": "Banashankari, Bangalore",
+      "store_code": "CB-BLR-020",
+      "name": "California Burrito Mexican Grill @ Kanakpura",
+      "short_name": "Kanakpura",
       "region": "Bengaluru",
       "city": "Bengaluru",
       "state": "Karnataka",
       "format": "High Street / Standalone",
-      "address": "LTD,#1111,17THCROSS ROAD,30TH MAIN ROAD,NEARBY KIMSHOSPITAL,BANASHANKARI 2NDSTAGE,BASAVANAGUDI, Basavanagudi,B.B.M.P South, Karnataka-560070",
-      "lat": 12.9279225,
-      "lng": 77.56221959999999,
-      "google_rating": 3.8,
-      "google_review_count": 118,
-      "google_maps_url": "https://maps.google.com/?cid=12685406164998883929&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "address": "NO.220, GF 100FT ROAD, BALAJI HOUSE BUILDING CO-OPERATIVE SOCIETY LTD, VAJARAHALLI VILLAGE, WARD NO.198, UTTARAHALLI HOBLI, BANGALORE., R R Nagara, B.B.M.P West, Karnataka-560062",
+      "lat": 12.874698299999999,
+      "lng": 77.5389124,
+      "google_rating": 4.5,
+      "google_review_count": 1300,
+      "google_maps_url": "https://maps.google.com/?cid=8583637061653411501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
       "r90_count": 15,
-      "r90_avg_rating": 3.6,
-      "r90_delta": -0.2,
+      "r90_avg_rating": 3.47,
+      "r90_delta": -1.03,
       "r90_low13_count": 6,
-      "r90_low12_count": 4,
-      "r90_low12_pct": 26.7,
-      "r90_reply12_count": 0,
-      "r90_reply12_pct": 0,
-      "top_themes": [
-        {
-          "id": "staff_service",
-          "count": 1
-        }
-      ],
-      "risk_tier": "Critical"
-    },
-    {
-      "store_code": "CB-BLR-019",
-      "name": "California Burrito Mexican Grill @ JP Nagar",
-      "short_name": "JP Nagar",
-      "region": "Bengaluru",
-      "city": "Bengaluru",
-      "state": "Karnataka",
-      "format": "High Street / Standalone",
-      "address": "California Burrito,No. 287, 15th Cross, 5th Phase, Jp Nagar, Opp: HP Petrol pump, Bangalore, Karnataka 560078",
-      "lat": 12.9061197,
-      "lng": 77.59040809999999,
-      "google_rating": 4.3,
-      "google_review_count": 4136,
-      "google_maps_url": "https://maps.google.com/?cid=12764829726306538185&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 15,
-      "r90_avg_rating": 3.6,
-      "r90_delta": -0.7,
-      "r90_low13_count": 5,
-      "r90_low12_count": 4,
-      "r90_low12_pct": 26.7,
-      "r90_reply12_count": 4,
+      "r90_low12_count": 5,
+      "r90_low12_pct": 33.3,
+      "r90_reply12_count": 5,
       "r90_reply12_pct": 100,
       "top_themes": [
         {
-          "id": "food_quality_freshness",
-          "count": 2
-        },
-        {
-          "id": "hygiene_contamination",
-          "count": 1
-        },
-        {
           "id": "staff_service",
+          "count": 5
+        },
+        {
+          "id": "delivery_packaging",
           "count": 1
         }
       ],
@@ -855,44 +885,6 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-NCR-014",
-      "name": "California Burrito Mexican Grill @ Sector 84",
-      "short_name": "Sector 84",
-      "region": "Delhi NCR",
-      "city": "Gurugram",
-      "state": "Haryana",
-      "format": "High Street / Standalone",
-      "address": "Ground Floor, Elan Miracle, Northern Peripheral Rd, Sector 84, Gurugram, Haryana 122004",
-      "lat": 28.4156946,
-      "lng": 76.9631354,
-      "google_rating": 4.6,
-      "google_review_count": 431,
-      "google_maps_url": "https://maps.google.com/?cid=9512211727322348931&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 15,
-      "r90_avg_rating": 3.6,
-      "r90_delta": -1,
-      "r90_low13_count": 6,
-      "r90_low12_count": 6,
-      "r90_low12_pct": 40,
-      "r90_reply12_count": 6,
-      "r90_reply12_pct": 100,
-      "top_themes": [
-        {
-          "id": "staff_service",
-          "count": 4
-        },
-        {
-          "id": "portion_value",
-          "count": 2
-        },
-        {
-          "id": "food_quality_freshness",
-          "count": 1
-        }
-      ],
-      "risk_tier": "Critical"
-    },
-    {
       "store_code": "CB-HYD-008",
       "name": "California Burrito Mexican Grill @ GSM Mall Miyapur",
       "short_name": "GSM Mall Miyapur",
@@ -931,33 +923,28 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-001",
-      "name": "California Burrito Goldman Sachs Campus",
-      "short_name": "Goldman Sachs Campus",
+      "store_code": "CB-BLR-026",
+      "name": "California Burrito Mexican Grill @ Pritech Park",
+      "short_name": "Pritech Park",
       "region": "Bengaluru",
       "city": "Bengaluru",
       "state": "Karnataka",
-      "format": "Tech Park / Campus",
-      "address": "Goldman Sachs, Kalyani Tech park, kadubeesanahalli, Chandana, Bengaluru, Karnataka 560103",
-      "lat": 12.9370101,
-      "lng": 77.6890636,
-      "google_rating": 3.9,
-      "google_review_count": 21,
-      "google_maps_url": "https://maps.google.com/?cid=5094983041352674675&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 6,
-      "r90_avg_rating": 3.67,
-      "r90_delta": -0.23,
-      "r90_low13_count": 2,
-      "r90_low12_count": 2,
-      "r90_low12_pct": 33.3,
+      "format": "High Street / Standalone",
+      "address": "Pritech Park, Outer Ring Road, Varthur Hobli, Bellanduru, Bangalore, Mahadevpura, B.B.M.P East(Karnataka), 560103",
+      "lat": 12.921440599999999,
+      "lng": 77.6813495,
+      "google_rating": 4,
+      "google_review_count": 12,
+      "google_maps_url": "https://maps.google.com/?cid=5487568424822096649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 1,
+      "r90_avg_rating": 5,
+      "r90_delta": 1,
+      "r90_low13_count": 0,
+      "r90_low12_count": 0,
+      "r90_low12_pct": 0,
       "r90_reply12_count": 0,
-      "r90_reply12_pct": 0,
-      "top_themes": [
-        {
-          "id": "hygiene_contamination",
-          "count": 1
-        }
-      ],
+      "r90_reply12_pct": null,
+      "top_themes": [],
       "risk_tier": "Critical"
     }
   ],
