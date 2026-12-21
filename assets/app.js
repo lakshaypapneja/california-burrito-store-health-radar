@@ -29,6 +29,7 @@ function ratingClass(r) {
 function tierBadge(tier) {
   if (tier === 'Critical') return '<span class="badge badge-critical">Critical</span>';
   if (tier === 'Watch') return '<span class="badge badge-watch">Watch</span>';
+  if (tier === 'Insufficient Recent Data') return '<span class="badge badge-neutral">Insufficient Data (n&lt;10)</span>';
   return '<span class="badge badge-healthy">Healthy</span>';
 }
 

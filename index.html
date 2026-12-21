@@ -120,7 +120,7 @@
         <div class="card-header">
           <div>
             <div class="card-title">Inspection Watchlist (Prompt to Look — Not a Final Verdict)</div>
-            <div class="card-subtitle">Because each outlet is capped at 15 newest reviews (where 1 review moves the 90-day mean by ~0.2★), outlets are prioritized using a two-leg signal: <strong>Lifetime ★ (full review count)</strong> plus <strong>90-Day Δ vs. Lifetime</strong>. Treat this list as a prompt to audit on Monday, not a single-sample ranking.</div>
+            <div class="card-subtitle">Only outlets with <strong>n ≥ 10</strong> recent 90-day reviews qualify (lower-volume stores are bucketed as <em>Insufficient Recent Data</em>). Because each outlet is capped at 15 newest reviews (where 1 review shifts the mean by ~0.2★), outlets are prioritized using a two-leg signal: <strong>Lifetime ★ (full count)</strong> plus <strong>90-Day Δ</strong>.</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -158,9 +158,10 @@
           <select id="storeFormat" class="select"></select>
           <select id="storeTier" class="select">
             <option value="ALL">All Risk Tiers</option>
-            <option value="Critical">Critical</option>
-            <option value="Watch">Watch</option>
-            <option value="Healthy">Healthy</option>
+            <option value="Critical">Critical (n ≥ 10)</option>
+            <option value="Watch">Watch (n ≥ 10)</option>
+            <option value="Healthy">Healthy (n ≥ 10)</option>
+            <option value="Insufficient Recent Data">Insufficient Recent Data (n &lt; 10)</option>
           </select>
         </div>
         <div class="table-wrap">

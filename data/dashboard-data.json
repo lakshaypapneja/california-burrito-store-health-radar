@@ -4,7 +4,7 @@
     "legal_entity": "Burrito Restaurants Pvt. Ltd.",
     "snapshot_date": "2026-12-19",
     "cutoff_date": "2026-09-20",
-    "generated_at": "2026-12-21T06:23:01.153Z",
+    "generated_at": "2026-12-21T06:25:49.451Z",
     "official_listed_stores": 137,
     "total_active_stores": 130,
     "excluded_closed": 1,
@@ -28,9 +28,10 @@
     "r90_avg_rating": 4.33,
     "stores_below_42": 5,
     "stores_below_40": 3,
-    "critical_stores_count": 19,
+    "critical_stores_count": 17,
     "watch_stores_count": 31,
     "healthy_stores_count": 80,
+    "insufficient_data_stores_count": 2,
     "r90_low13_count": 323,
     "r90_low12_count": 269,
     "r90_low13_pct": 16.2,
@@ -105,7 +106,7 @@
       "median_rating": 4.4,
       "stores_below_42": 5,
       "stores_below_40": 3,
-      "critical_stores": 12,
+      "critical_stores": 10,
       "r90_reviews": 791,
       "r90_avg_rating": 4.15,
       "r90_low12": 141,
@@ -267,7 +268,7 @@
       "lifetime_reviews": 57085,
       "weighted_rating": 4.45,
       "stores_below_42": 2,
-      "critical_stores": 10,
+      "critical_stores": 9,
       "r90_reviews": 1116,
       "r90_avg_rating": 4.29,
       "r90_low12": 149,
@@ -290,7 +291,7 @@
       "lifetime_reviews": 17004,
       "weighted_rating": 4.38,
       "stores_below_42": 3,
-      "critical_stores": 4,
+      "critical_stores": 3,
       "r90_reviews": 305,
       "r90_avg_rating": 4.29,
       "r90_low12": 47,
@@ -601,36 +602,6 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-001",
-      "name": "California Burrito Goldman Sachs Campus",
-      "short_name": "Goldman Sachs Campus",
-      "region": "Bengaluru",
-      "city": "Bengaluru",
-      "state": "Karnataka",
-      "format": "Tech Park / Campus",
-      "address": "Goldman Sachs, Kalyani Tech park, kadubeesanahalli, Chandana, Bengaluru, Karnataka 560103",
-      "lat": 12.9370101,
-      "lng": 77.6890636,
-      "google_rating": 3.9,
-      "google_review_count": 21,
-      "google_maps_url": "https://maps.google.com/?cid=5094983041352674675&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 6,
-      "r90_avg_rating": 3.67,
-      "r90_delta": -0.23,
-      "r90_low13_count": 2,
-      "r90_low12_count": 2,
-      "r90_low12_pct": 33.3,
-      "r90_reply12_count": 0,
-      "r90_reply12_pct": 0,
-      "top_themes": [
-        {
-          "id": "hygiene_contamination",
-          "count": 1
-        }
-      ],
-      "risk_tier": "Critical"
-    },
-    {
       "store_code": "CB-NCR-008",
       "name": "California Burrito Mexican Grill @ Kamala Nagar",
       "short_name": "Kamala Nagar",
@@ -923,28 +894,71 @@
       "risk_tier": "Critical"
     },
     {
-      "store_code": "CB-BLR-026",
-      "name": "California Burrito Mexican Grill @ Pritech Park",
-      "short_name": "Pritech Park",
-      "region": "Bengaluru",
-      "city": "Bengaluru",
-      "state": "Karnataka",
+      "store_code": "CB-NCR-006",
+      "name": "California Burrito Mexican Grill @ Greater Noida",
+      "short_name": "Greater Noida",
+      "region": "Delhi NCR",
+      "city": "Greater Noida",
+      "state": "Uttar Pradesh",
       "format": "High Street / Standalone",
-      "address": "Pritech Park, Outer Ring Road, Varthur Hobli, Bellanduru, Bangalore, Mahadevpura, B.B.M.P East(Karnataka), 560103",
-      "lat": 12.921440599999999,
-      "lng": 77.6813495,
-      "google_rating": 4,
-      "google_review_count": 12,
-      "google_maps_url": "https://maps.google.com/?cid=5487568424822096649&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-      "r90_count": 1,
-      "r90_avg_rating": 5,
-      "r90_delta": 1,
-      "r90_low13_count": 0,
-      "r90_low12_count": 0,
-      "r90_low12_pct": 0,
-      "r90_reply12_count": 0,
-      "r90_reply12_pct": null,
-      "top_themes": [],
+      "address": "Sun Twilight Market, Block B, Jaypee Greens, Brahmpur Rajraula Urf Nawada, Greater Noida, Uttar Pradesh 201310",
+      "lat": 28.4780149,
+      "lng": 77.5266627,
+      "google_rating": 4.5,
+      "google_review_count": 457,
+      "google_maps_url": "https://maps.google.com/?cid=12226469458485314734&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.67,
+      "r90_delta": -0.83,
+      "r90_low13_count": 5,
+      "r90_low12_count": 5,
+      "r90_low12_pct": 33.3,
+      "r90_reply12_count": 2,
+      "r90_reply12_pct": 40,
+      "top_themes": [
+        {
+          "id": "staff_service",
+          "count": 2
+        }
+      ],
+      "risk_tier": "Critical"
+    },
+    {
+      "store_code": "CB-NCR-014",
+      "name": "California Burrito Mexican Grill @ Sector 84",
+      "short_name": "Sector 84",
+      "region": "Delhi NCR",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "format": "High Street / Standalone",
+      "address": "Ground Floor, Elan Miracle, Northern Peripheral Rd, Sector 84, Gurugram, Haryana 122004",
+      "lat": 28.4156946,
+      "lng": 76.9631354,
+      "google_rating": 4.6,
+      "google_review_count": 431,
+      "google_maps_url": "https://maps.google.com/?cid=9512211727322348931&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+      "r90_count": 15,
+      "r90_avg_rating": 3.6,
+      "r90_delta": -1,
+      "r90_low13_count": 6,
+      "r90_low12_count": 6,
+      "r90_low12_pct": 40,
+      "r90_reply12_count": 6,
+      "r90_reply12_pct": 100,
+      "top_themes": [
+        {
+          "id": "staff_service",
+          "count": 4
+        },
+        {
+          "id": "portion_value",
+          "count": 2
+        },
+        {
+          "id": "food_quality_freshness",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     }
   ],
@@ -1519,7 +1533,7 @@
           "count": 1
         }
       ],
-      "risk_tier": "Critical"
+      "risk_tier": "Insufficient Recent Data"
     },
     {
       "store_code": "CB-HYD-010",
@@ -4757,7 +4771,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
-      "risk_tier": "Critical"
+      "risk_tier": "Insufficient Recent Data"
     },
     {
       "store_code": "CB-NCR-004",

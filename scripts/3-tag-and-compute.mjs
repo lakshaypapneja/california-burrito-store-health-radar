@@ -225,19 +225,24 @@ function main() {
       .map(([id, count]) => ({ id, count }));
 
     // Risk tier combining lifetime rating + 90-day chronological performance
-    let riskTier = 'Healthy';
-    if (
-      s.google_rating < 4.2 ||
-      (sRevs.length >= 10 && r90Avg != null && r90Avg <= 3.6) ||
-      (sRevs.length >= 10 && r90Low12Pct >= 33)
-    ) {
-      riskTier = 'Critical';
-    } else if (
-      s.google_rating <= 4.3 ||
-      (sRevs.length >= 10 && r90Avg != null && r90Avg <= 4.0) ||
-      (sRevs.length >= 10 && r90Low12Pct >= 20)
-    ) {
-      riskTier = 'Watch';
+    // Require n >= 10 recent reviews before flagging Critical/Watch/Healthy;
+    // lower-volume outlets go into 'Insufficient Recent Data' so a 1-review or 6-review store never enters Critical.
+    let riskTier = 'Insufficient Recent Data';
+    if (sRevs.length >= 10) {
+      riskTier = 'Healthy';
+      if (
+        s.google_rating < 4.2 ||
+        (r90Avg != null && r90Avg <= 3.6) ||
+        r90Low12Pct >= 33
+      ) {
+        riskTier = 'Critical';
+      } else if (
+        s.google_rating <= 4.3 ||
+        (r90Avg != null && r90Avg <= 4.0) ||
+        r90Low12Pct >= 20
+      ) {
+        riskTier = 'Watch';
+      }
     }
 
     return {
@@ -416,6 +421,7 @@ function main() {
       critical_stores_count: enrichedStores.filter((s) => s.risk_tier === 'Critical').length,
       watch_stores_count: enrichedStores.filter((s) => s.risk_tier === 'Watch').length,
       healthy_stores_count: enrichedStores.filter((s) => s.risk_tier === 'Healthy').length,
+      insufficient_data_stores_count: enrichedStores.filter((s) => s.risk_tier === 'Insufficient Recent Data').length,
       r90_low13_count: low13Count,
       r90_low12_count: low12Count,
       r90_low13_pct: reviews.length ? round((low13Count / reviews.length) * 100, 1) : 0,
@@ -449,7 +455,7 @@ function main() {
   console.log(`  - Fleet: ${dashboard.meta.total_active_stores} active stores | ${totalLifetimeReviews.toLocaleString()} lifetime (${weightedLifetimeRating}★) | ${reviews.length} newest 90d (${r90AvgOverall}★)`);
   console.log(`  - 90d severe 1–2★: ${low12Count} (${dashboard.kpis.r90_low12_pct}%) | Owner reply on 1–2★: ${reply12}/${low12Count} (${dashboard.kpis.r90_reply_12_pct}%)`);
   console.log(`  - 90d substantive 1–3★: ${substantiveLow13} (${taggedLow13} tagged = ${dashboard.kpis.r90_theme_coverage_pct}% coverage)`);
-  console.log(`  - Risk tiers: ${dashboard.kpis.critical_stores_count} Critical, ${dashboard.kpis.watch_stores_count} Watch, ${dashboard.kpis.healthy_stores_count} Healthy`);
+  console.log(`  - Risk tiers: ${dashboard.kpis.critical_stores_count} Critical, ${dashboard.kpis.watch_stores_count} Watch, ${dashboard.kpis.healthy_stores_count} Healthy, ${dashboard.kpis.insufficient_data_stores_count} Insufficient Recent Data (n<10)`);
   console.log('\n  Top operational themes (on n=' + substantiveLow13 + ' substantive 90d 1–3★ reviews):');
   for (const t of themeSummary) {
     console.log(`    - ${t.label.padEnd(36)} n=${String(t.count_13).padStart(3)} (${t.pct_of_substantive}% of written 1–3★) | severe 1–2★: ${t.count_12}`);
