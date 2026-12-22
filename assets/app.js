@@ -60,6 +60,22 @@ function jumpToThemeEvidence(themeId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function jumpToKeywordEvidence(keyword) {
+  const token = keyword.split('/')[0].trim();
+  state.evidenceFilter = { search: token, region: 'ALL', format: 'ALL', theme: 'ALL', star: 'ALL', reply: 'ALL', storeCode: 'ALL' };
+  syncEvidenceControls();
+  renderEvidence();
+  switchTab('evidence');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderKeywordsHtml(list) {
+  if (!list || !list.length) return '<span style="color:var(--text-dim)">—</span>';
+  return list
+    .map((k) => `<span class="theme-pill" data-keyword="${esc(k.keyword)}">${esc(k.keyword)} (${k.count})</span>`)
+    .join('');
+}
+
 function renderHeaderAndHero(d) {
   document.getElementById('snapshotMeta').textContent =
     `${d.meta.total_active_stores}/130 outlets · ${d.meta.total_90d_reviews.toLocaleString()} newest 90-day reviews (capped at 15/store, since ${d.meta.cutoff_date}) · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime`;
@@ -259,6 +275,7 @@ function renderWatchlist(d) {
           <td class="num">${deltaStr}</td>
           <td class="num"><strong style="color:#f87171">${s.r90_low12_count}/${s.r90_count}</strong> <span style="font-size:11px;color:var(--text-dim)">(${s.r90_low12_pct}%)</span></td>
           <td class="num">${repStr}</td>
+          <td>${renderKeywordsHtml(s.top_keywords)}</td>
           <td class="num"><button class="btn-link" data-jump-store="${esc(s.store_code)}">Reviews →</button></td>
         </tr>
       `;
@@ -331,6 +348,7 @@ function renderStoresTable() {
         <td class="num"><span class="rating-chip ${ratingClass(s.google_rating)}">${s.google_rating.toFixed(1)}★</span></td>
         <td class="num">${s.google_review_count.toLocaleString()}</td>
         <td class="num">${s.r90_low12_pct}% <span style="font-size:11px;color:var(--text-dim)">(${s.r90_low12_count}/${s.r90_count})</span></td>
+        <td>${renderKeywordsHtml(s.top_keywords)}</td>
         <td>${tierBadge(s.risk_tier)}</td>
         <td class="num" style="white-space:nowrap">
           ${s.r90_low13_count > 0 ? `<button class="btn-link" data-jump-store="${esc(s.store_code)}">Evidence</button> · ` : ''}
@@ -342,6 +360,12 @@ function renderStoresTable() {
 }
 
 function renderThemesTab(d) {
+  const kwWrap = document.getElementById('fleetKeywordsWrap');
+  if (kwWrap && d.top_keywords_fleet) {
+    kwWrap.innerHTML = d.top_keywords_fleet
+      .map((k) => `<span class="theme-pill" style="font-size:12.5px;padding:6px 11px" data-keyword="${esc(k.keyword)}"><strong>${esc(k.keyword)}</strong> · n=${k.count} (${k.pct_of_substantive}%)</span>`)
+      .join('');
+  }
   const activeThemes = d.themes.filter((t) => t.count_13 > 0);
   state.charts.themesFull = new Chart(document.getElementById('chartThemesFull'), {
     type: 'bar',
@@ -496,7 +520,12 @@ function wireEvents() {
       return;
     }
     const themePill = e.target.closest('[data-theme]');
-    if (themePill) jumpToThemeEvidence(themePill.dataset.theme);
+    if (themePill) {
+      jumpToThemeEvidence(themePill.dataset.theme);
+      return;
+    }
+    const kwPill = e.target.closest('[data-keyword]');
+    if (kwPill) jumpToKeywordEvidence(kwPill.dataset.keyword);
   });
 
   document.getElementById('storeSearch').addEventListener('input', (e) => { state.storeFilter.search = e.target.value; renderStoresTable(); });

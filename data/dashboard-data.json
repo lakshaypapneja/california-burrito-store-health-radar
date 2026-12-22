@@ -4,7 +4,7 @@
     "legal_entity": "Burrito Restaurants Pvt. Ltd.",
     "snapshot_date": "2026-12-19",
     "cutoff_date": "2026-09-20",
-    "generated_at": "2026-12-21T06:31:33.438Z",
+    "generated_at": "2026-12-22T06:26:38.664Z",
     "official_listed_stores": 137,
     "total_active_stores": 130,
     "excluded_closed": 1,
@@ -422,6 +422,78 @@
       "count_12": 0
     }
   ],
+  "top_keywords_fleet": [
+    {
+      "keyword": "staff / rude",
+      "count": 79,
+      "pct_of_substantive": 33.5
+    },
+    {
+      "keyword": "less quantity / portion",
+      "count": 39,
+      "pct_of_substantive": 16.5
+    },
+    {
+      "keyword": "swiggy / zomato / delivery",
+      "count": 32,
+      "pct_of_substantive": 13.6
+    },
+    {
+      "keyword": "hygiene / dirty / pest",
+      "count": 20,
+      "pct_of_substantive": 8.5
+    },
+    {
+      "keyword": "slow service / wait",
+      "count": 19,
+      "pct_of_substantive": 8.1
+    },
+    {
+      "keyword": "stale / spoiled",
+      "count": 15,
+      "pct_of_substantive": 6.4
+    },
+    {
+      "keyword": "missing / wrong item",
+      "count": 12,
+      "pct_of_substantive": 5.1
+    },
+    {
+      "keyword": "overpriced / value",
+      "count": 10,
+      "pct_of_substantive": 4.2
+    },
+    {
+      "keyword": "bad taste / bland",
+      "count": 8,
+      "pct_of_substantive": 3.4
+    },
+    {
+      "keyword": "seating / AC / ambience",
+      "count": 7,
+      "pct_of_substantive": 3
+    },
+    {
+      "keyword": "cold / soggy / dry",
+      "count": 6,
+      "pct_of_substantive": 2.5
+    },
+    {
+      "keyword": "billing / refund",
+      "count": 5,
+      "pct_of_substantive": 2.1
+    },
+    {
+      "keyword": "packaging / spill / torn",
+      "count": 5,
+      "pct_of_substantive": 2.1
+    },
+    {
+      "keyword": "veg / non-veg mix-up",
+      "count": 3,
+      "pct_of_substantive": 1.3
+    }
+  ],
   "priority_watchlist": [
     {
       "store_code": "CB-BLR-016",
@@ -456,6 +528,20 @@
         },
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 3
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
           "count": 1
         }
       ],
@@ -497,6 +583,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -531,6 +631,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 3
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -558,6 +672,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -599,6 +719,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -637,6 +771,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -668,6 +816,12 @@
         },
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -709,6 +863,20 @@
           "count": 3
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 4
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 3
+        },
+        {
+          "keyword": "billing / refund",
+          "count": 2
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -747,6 +915,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "cold / soggy / dry",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -781,6 +963,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -812,6 +1004,20 @@
         },
         {
           "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 5
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 2
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 1
         }
       ],
@@ -853,6 +1059,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -891,6 +1111,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 2
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -919,6 +1153,16 @@
         {
           "id": "staff_service",
           "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
         }
       ],
       "risk_tier": "Critical"
@@ -956,6 +1200,20 @@
         },
         {
           "id": "food_quality_freshness",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 4
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "stale / spoiled",
           "count": 1
         }
       ],
@@ -997,6 +1255,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 3
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 2
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1024,6 +1296,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
           "count": 1
         }
       ],
@@ -1067,6 +1345,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1102,6 +1394,20 @@
         },
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 3
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
           "count": 1
         }
       ],
@@ -1143,6 +1449,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1174,6 +1494,12 @@
         },
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -1215,6 +1541,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1249,6 +1589,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 5
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 2
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1280,6 +1634,20 @@
         },
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 3
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
           "count": 1
         }
       ],
@@ -1321,6 +1689,20 @@
           "count": 3
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 4
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 3
+        },
+        {
+          "keyword": "billing / refund",
+          "count": 2
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1355,6 +1737,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1382,6 +1774,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -1423,6 +1821,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "cold / soggy / dry",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1458,6 +1870,20 @@
         },
         {
           "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 1
         }
       ],
@@ -1499,6 +1925,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 4
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1537,6 +1977,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 2
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1571,6 +2025,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -1598,6 +2062,12 @@
       "top_themes": [
         {
           "id": "hygiene_contamination",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "hygiene / dirty / pest",
           "count": 1
         }
       ],
@@ -1635,6 +2105,20 @@
           "count": 2
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 4
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 2
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -1663,6 +2147,16 @@
         {
           "id": "staff_service",
           "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
         }
       ],
       "risk_tier": "Critical"
@@ -1703,6 +2197,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 3
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 2
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -1735,6 +2243,20 @@
         {
           "id": "portion_value",
           "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
         }
       ],
       "risk_tier": "Watch"
@@ -1772,6 +2294,20 @@
         },
         {
           "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 2
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 1
         }
       ],
@@ -1813,6 +2349,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -1845,6 +2395,20 @@
         {
           "id": "staff_service",
           "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 3
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
         }
       ],
       "risk_tier": "Watch"
@@ -1882,6 +2446,20 @@
         },
         {
           "id": "ambience_access",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "seating / AC / ambience",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -1923,6 +2501,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "cold / soggy / dry",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -1953,6 +2545,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "bad taste / bland",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -1980,6 +2578,16 @@
       "top_themes": [
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "overpriced / value",
           "count": 1
         }
       ],
@@ -2021,6 +2629,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2059,6 +2681,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "seating / AC / ambience",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2086,6 +2722,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -2127,6 +2769,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2162,6 +2818,20 @@
         },
         {
           "id": "order_accuracy",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
           "count": 1
         }
       ],
@@ -2203,6 +2873,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2228,6 +2908,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -2253,6 +2934,7 @@
       "r90_reply12_count": 1,
       "r90_reply12_pct": 33.3,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Watch"
     },
     {
@@ -2287,6 +2969,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -2317,6 +3009,12 @@
           "count": 3
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -2344,6 +3042,12 @@
       "top_themes": [
         {
           "id": "food_quality_freshness",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "bad taste / bland",
           "count": 1
         }
       ],
@@ -2377,6 +3081,12 @@
           "count": 2
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2404,6 +3114,12 @@
       "top_themes": [
         {
           "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 1
         }
       ],
@@ -2441,6 +3157,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2475,6 +3201,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2502,6 +3238,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 2
         }
       ],
@@ -2539,6 +3281,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2573,6 +3325,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 3
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2600,6 +3362,12 @@
       "top_themes": [
         {
           "id": "order_accuracy",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "missing / wrong item",
           "count": 1
         }
       ],
@@ -2641,6 +3409,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "cold / soggy / dry",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -2666,6 +3448,7 @@
       "r90_reply12_count": 1,
       "r90_reply12_pct": 100,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -2693,6 +3476,12 @@
       "top_themes": [
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "overpriced / value",
           "count": 1
         }
       ],
@@ -2726,6 +3515,7 @@
           "count": 1
         }
       ],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -2751,6 +3541,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -2776,6 +3567,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -2807,6 +3599,16 @@
         },
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
           "count": 1
         }
       ],
@@ -2844,6 +3646,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -2875,6 +3687,16 @@
         },
         {
           "id": "delivery_packaging",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 1
         }
       ],
@@ -2912,6 +3734,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "packaging / spill / torn",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -2946,6 +3778,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "overpriced / value",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -2976,6 +3822,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3003,6 +3855,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 2
         }
       ],
@@ -3044,6 +3902,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 2
+        },
+        {
+          "keyword": "packaging / spill / torn",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -3072,6 +3944,16 @@
         {
           "id": "staff_service",
           "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
         }
       ],
       "risk_tier": "Watch"
@@ -3105,6 +3987,16 @@
         },
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "less quantity / portion",
           "count": 1
         }
       ],
@@ -3142,6 +4034,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        },
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3167,6 +4069,7 @@
       "r90_reply12_count": 2,
       "r90_reply12_pct": 100,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3192,6 +4095,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3217,6 +4121,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3244,6 +4149,12 @@
       "top_themes": [
         {
           "id": "delivery_packaging",
+          "count": 2
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
           "count": 2
         }
       ],
@@ -3285,6 +4196,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 2
+        },
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "missing / wrong item",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3316,6 +4241,16 @@
         },
         {
           "id": "ambience_access",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "cold / soggy / dry",
           "count": 1
         }
       ],
@@ -3357,6 +4292,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        },
+        {
+          "keyword": "bad taste / bland",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3387,6 +4336,7 @@
           "count": 1
         }
       ],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3425,6 +4375,20 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        },
+        {
+          "keyword": "veg / non-veg mix-up",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3452,6 +4416,12 @@
       "top_themes": [
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
           "count": 1
         }
       ],
@@ -3485,6 +4455,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "bad taste / bland",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3510,6 +4486,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3535,6 +4512,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3560,6 +4538,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3590,6 +4569,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3615,6 +4600,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3649,6 +4635,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        },
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3679,6 +4675,7 @@
           "count": 1
         }
       ],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3709,6 +4706,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3734,6 +4737,7 @@
       "r90_reply12_count": 1,
       "r90_reply12_pct": 100,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3764,6 +4768,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -3789,6 +4799,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3819,6 +4830,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3844,6 +4861,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3869,6 +4887,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -3903,6 +4922,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3930,6 +4955,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -3967,6 +4998,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "seating / AC / ambience",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -3997,6 +5034,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        }
+      ],
       "risk_tier": "Critical"
     },
     {
@@ -4022,6 +5065,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4047,6 +5091,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4072,6 +5117,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4099,6 +5145,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -4132,6 +5184,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4157,6 +5215,7 @@
       "r90_reply12_count": 1,
       "r90_reply12_pct": 100,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4182,6 +5241,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4216,6 +5276,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "bad taste / bland",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4241,6 +5311,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4268,6 +5339,12 @@
       "top_themes": [
         {
           "id": "portion_value",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "less quantity / portion",
           "count": 1
         }
       ],
@@ -4301,6 +5378,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "slow service / wait",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4326,6 +5409,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4351,6 +5435,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4376,6 +5461,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4410,6 +5496,16 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        },
+        {
+          "keyword": "hygiene / dirty / pest",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4437,6 +5533,12 @@
       "top_themes": [
         {
           "id": "staff_service",
+          "count": 1
+        }
+      ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
           "count": 1
         }
       ],
@@ -4474,6 +5576,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "stale / spoiled",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4499,6 +5607,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": 0,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4529,6 +5638,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Watch"
     },
     {
@@ -4554,6 +5669,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4579,6 +5695,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4609,6 +5726,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "staff / rude",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4634,6 +5757,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4664,6 +5788,12 @@
           "count": 1
         }
       ],
+      "top_keywords": [
+        {
+          "keyword": "swiggy / zomato / delivery",
+          "count": 1
+        }
+      ],
       "risk_tier": "Healthy"
     },
     {
@@ -4689,6 +5819,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4714,6 +5845,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4739,6 +5871,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4764,6 +5897,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4789,6 +5923,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4814,6 +5949,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4839,6 +5975,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Insufficient Recent Data"
     },
     {
@@ -4864,6 +6001,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4889,6 +6027,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4914,6 +6053,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4939,6 +6079,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4964,6 +6105,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -4989,6 +6131,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     },
     {
@@ -5014,6 +6157,7 @@
       "r90_reply12_count": 0,
       "r90_reply12_pct": null,
       "top_themes": [],
+      "top_keywords": [],
       "risk_tier": "Healthy"
     }
   ],

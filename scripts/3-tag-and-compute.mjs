@@ -88,6 +88,32 @@ const THEMES = [
   },
 ];
 
+const KEYWORD_EXTRACTORS = [
+  { label: 'staff / rude', regex: /\b(rude|arrogant|unprofessional|uninterested|attitude|behaviour|behavior|impolite|disrespectful|ignored|ignoring|careless|untrained|staff)\b/i },
+  { label: 'slow service / wait', regex: /\b(slow\s*(?:service|staff|queue)|wait(?:ed|ing)?\s*(?:for\s*)?(?:\d+|long|forever|too\s*long)|delay(?:ed)?|poor\s*service|worst\s*service|terrible\s*service|bad\s*service|pathetic\s*service|horrible\s*service)\b/i },
+  { label: 'less quantity / portion', regex: /\b(portion|quantity|skimp(?:y|ing|ed)?|less\s*(?:quantity|portion|filling|chicken|paneer|rice|beans|cheese|sauce|salsa|guac|food|topping)|very\s*less|barely\s*any|shrunk|shrinking|small(?:er)?\s*(?:portion|size|bowl|burrito)|half\s*(?:empty|full|filled)|tiny\s*(?:portion|piece|pieces)|not\s*filling)\b/i },
+  { label: 'overpriced / value', regex: /\b(overpriced|expensive|not\s*worth|value\s*for\s*money|waste\s*of\s*money|rip\s*off|costly|price\s*(?:hike|increased|high))\b/i },
+  { label: 'stale / spoiled', regex: /\b(stale|spoiled|rotten|sour|smell(?:ed|s|ing)?\s*bad|foul|expired|not\s*fresh|unfresh)\b/i },
+  { label: 'cold / soggy / dry', regex: /\b(cold\s*(?:food|burrito|bowl|rice|taco|chicken|paneer|and)|lukewarm|soggy|watery|watered\s*down|dry\s*(?:as|chicken|rice|bowl|burrito|paneer)|undercooked|raw\s*(?:chicken|rice|beans|meat|paneer)|overcooked|burnt|hard\s*rice|mushy)\b/i },
+  { label: 'bad taste / bland', regex: /\b(bland|tasteless|too\s*salty|oversalted|too\s*spicy|worst\s*(?:taste|food)|terrible\s*(?:taste|food)|bad\s*(?:taste|food)|taste\s*(?:was|is)\s*(?:bad|worst|horrible|awful|shit|terrible|pathetic|off|weird)|inedible)\b/i },
+  { label: 'hygiene / dirty / pest', regex: /\b(hygiene|unhygienic|dirty|filthy|unclean|flies|fly\b|cockroach|insect|bug\b|worm|hair\b|plastic\s*(?:piece|found|in)|stone\b|sand\b|food\s*poisoning|stomach\s*(?:upset|ache|pain)|fell\s*sick|without\s*gloves|bare\s*hands|mosquito|pest)\b/i },
+  { label: 'veg / non-veg mix-up', regex: /\b(non[\s-]*veg\s*(?:in|mixed|served|given|piece|pieces)|chicken\s*(?:in|piece|pieces).{0,40}\bveg|\bveg(?:etarian)?\b.{0,50}\b(?:chicken|non[\s-]*veg|meat)|cross[\s-]*contaminat)\b/i },
+  { label: 'missing / wrong item', regex: /\b(missing|missed|forgot|forgotten|wrong\s*(?:order|item|burrito|bowl|taco|salad|topping|sauce|delivery)|incorrect\s*(?:order|item)|mixed\s*up|messed\s*up\s*(?:my|the)\s*order|didn'?t\s*(?:add|put|give|include|send)|no\s*(?:sour\s*cream|salsa|guac|cheese|sauce|cutlery|spoon)|without\s*(?:sour\s*cream|salsa|guac|cheese|sauce|cutlery|spoon))\b/i },
+  { label: 'swiggy / zomato / delivery', regex: /\b(swiggy|zomato|delivery|deliver(?:ed|ing)|takeaway|take\s*away|parcel)\b/i },
+  { label: 'packaging / spill / torn', regex: /\b(packaging|packed|package|spill(?:ed|ing)?|leak(?:ed|ing|age)?|torn|fell\s*apart|falling\s*apart|poorly\s*wrapped|badly\s*wrapped|messy\s*(?:wrap|packing|packaging)|container|box\s*(?:was\s*)?(?:broken|damaged|crushed|open))\b/i },
+  { label: 'billing / refund', regex: /\b(billing\s*(?:issue|error|problem)|overcharged|refund|denied\s*refund|compulsory\s*feedback|forced\s*(?:to\s*give\s*)?(?:feedback|rating))\b/i },
+  { label: 'seating / AC / ambience', regex: /\b(seating|tables?\s*(?:were|are)?\s*(?:dirty|unclean|full)|ac\s*(?:not\s*working|off|wasn'?t)|air\s*condition|hot\s*inside|stuffy|ambience|ambiance|crowded|cramped|noisy|parking)\b/i },
+];
+
+function extractKeywords(text) {
+  if (!text || text.trim().length < 10) return [];
+  const found = [];
+  for (const kw of KEYWORD_EXTRACTORS) {
+    if (kw.regex.test(text)) found.push(kw.label);
+  }
+  return found;
+}
+
 function median(arr) {
   if (!arr.length) return null;
   const s = [...arr].sort((a, b) => a - b);
@@ -127,6 +153,7 @@ function main() {
 
   const themeCounts = Object.fromEntries(THEMES.map((t) => [t.id, 0]));
   const themeSevereCounts = Object.fromEntries(THEMES.map((t) => [t.id, 0]));
+  const keywordCounts = {};
   const themeByRegion = {};
   const themeByFormat = {};
 
@@ -172,7 +199,11 @@ function main() {
       const isSubstantive = txt.length >= 15;
       if (isSubstantive) substantiveLow13++;
       const tags = tagReview(txt);
+      const keywords = extractKeywords(txt);
       if (tags.length > 0) taggedLow13++;
+      for (const kw of keywords) {
+        keywordCounts[kw] = (keywordCounts[kw] || 0) + 1;
+      }
 
       themeByRegion[store.region] ??= Object.fromEntries(THEMES.map((t) => [t.id, 0]));
       themeByFormat[store.format] ??= Object.fromEntries(THEMES.map((t) => [t.id, 0]));
@@ -214,15 +245,23 @@ function main() {
     const r90Low12Pct = sRevs.length ? round((sLow12.length / sRevs.length) * 100, 1) : 0;
 
     const sTags = {};
+    const sKeywords = {};
     for (const r of sLow13) {
       for (const tid of tagReview(r.text)) {
         sTags[tid] = (sTags[tid] || 0) + 1;
+      }
+      for (const kw of extractKeywords(r.text)) {
+        sKeywords[kw] = (sKeywords[kw] || 0) + 1;
       }
     }
     const topThemes = Object.entries(sTags)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3)
       .map(([id, count]) => ({ id, count }));
+    const topKeywords = Object.entries(sKeywords)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([keyword, count]) => ({ keyword, count }));
 
     // Risk tier combining lifetime rating + 90-day chronological performance
     // Require n >= 10 recent reviews before flagging Critical/Watch/Healthy;
@@ -268,6 +307,7 @@ function main() {
       r90_reply12_count: sRep12,
       r90_reply12_pct: sLow12.length ? round((sRep12 / sLow12.length) * 100, 1) : null,
       top_themes: topThemes,
+      top_keywords: topKeywords,
       risk_tier: riskTier,
     };
   });
@@ -442,6 +482,13 @@ function main() {
     regional_breakdown: regionalBreakdown,
     format_breakdown: formatBreakdown,
     themes: themeSummary,
+    top_keywords_fleet: Object.entries(keywordCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([keyword, count]) => ({
+        keyword,
+        count,
+        pct_of_substantive: substantiveLow13 ? round((count / substantiveLow13) * 100, 1) : 0,
+      })),
     priority_watchlist: priorityWatchlist,
     stores: enrichedStores,
     evidence_feed: evidenceFeed,
