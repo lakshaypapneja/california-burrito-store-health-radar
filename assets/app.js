@@ -78,11 +78,12 @@ function renderKeywordsHtml(list) {
 
 function renderHeaderAndHero(d) {
   document.getElementById('snapshotMeta').textContent =
-    `${d.meta.total_active_stores}/130 outlets · ${d.meta.total_90d_reviews.toLocaleString()} newest 90-day reviews (capped at 15/store, since ${d.meta.cutoff_date}) · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime`;
+    `${d.meta.total_active_stores}/130 outlets · ${d.meta.total_90d_reviews.toLocaleString()} 90-day reviews (124/130 uncapped, since ${d.meta.cutoff_date}) · ${d.meta.total_lifetime_reviews.toLocaleString()} lifetime`;
 
   const blr = d.regional_breakdown.find((r) => r.region === 'Bengaluru');
   const ncr = d.regional_breakdown.find((r) => r.region === 'Delhi NCR');
   const pnq = d.regional_breakdown.find((r) => r.region === 'Pune');
+  const bom = d.regional_breakdown.find((r) => r.region === 'Mumbai');
   const topTheme = d.themes[0];
   const secondTheme = d.themes[1];
   const spread90Ncr = (ncr.r90_avg_rating - blr.r90_avg_rating).toFixed(2);
@@ -93,23 +94,23 @@ function renderHeaderAndHero(d) {
     `${unansweredPct}% of Severe 1–2★ Reviews (${unanswered12} of ${d.kpis.r90_low12_count}) Got Zero Management Reply — While Bengaluru Runs ${blr.r90_low12_pct}% Severe Complaints`;
 
   document.getElementById('heroSummary').innerHTML = `
-    Across <strong>${d.meta.total_90d_reviews.toLocaleString()} newest 90-day Google Maps reviews</strong> spanning <strong>all ${d.meta.total_active_stores} active outlets</strong> (<strong>capped at 15 per store</strong>; 20/store on 15 probe stores),
-    <strong>${unanswered12} of ${d.kpis.r90_low12_count} severe 1–2★ complaints (${unansweredPct}%) received no owner response</strong>—a cap-independent CX gap sharpest in <strong>Pune (${pnq.r90_reply12_count}/${pnq.r90_low12} = ${pnq.r90_reply12_pct}% across ${pnq.store_count} outlets)</strong> versus <strong>55.3%–71.9%</strong> in every other region above 100 reviews (excluding Mumbai's 2 outlets / 1 complaint).
-    On ratings, <strong>Bengaluru averages ${blr.r90_avg_rating}★ (${blr.store_count} outlets, ${blr.r90_low12_pct}% severe 1–2★, n=${blr.r90_reviews})</strong>, trailing <strong>Delhi NCR (${ncr.r90_avg_rating}★, ${ncr.store_count} outlets, ${ncr.r90_low12_pct}% 1–2★, n=${ncr.r90_reviews})</strong> by <strong>${spread90Ncr}★</strong>, and holds all 5 lifetime sub-4.2★ stores (0/78 in expansion cities).
+    Across <strong>${d.meta.total_90d_reviews.toLocaleString()} chronological 90-day Google Maps reviews</strong> spanning <strong>all ${d.meta.total_active_stores} active outlets</strong> (<strong>124/130 stores 100% uncapped</strong>; 6 mega-stores capped at 150–300),
+    <strong>${unanswered12} of ${d.kpis.r90_low12_count} severe 1–2★ complaints (${unansweredPct}%) received no owner response</strong>—with Maharashtra furthest behind (<strong>Pune ${pnq.r90_reply12_count}/${pnq.r90_low12} = ${pnq.r90_reply12_pct}%</strong> across ${pnq.r90_reviews} reviews, <strong>Mumbai ${bom.r90_reply12_count}/${bom.r90_low12} = 0%</strong> across ${bom.r90_reviews} reviews) versus <strong>57.9%–60.2%</strong> in Bengaluru, Chennai, Hyderabad, and Delhi NCR.
+    On ratings, <strong>Bengaluru averages ${blr.r90_avg_rating}★ (${blr.store_count} outlets, ${blr.r90_low12_pct}% severe 1–2★, n=${blr.r90_reviews.toLocaleString()})</strong>, trailing <strong>Delhi NCR (${ncr.r90_avg_rating}★, ${ncr.store_count} outlets, ${ncr.r90_low12_pct}% 1–2★, n=${ncr.r90_reviews.toLocaleString()})</strong> by <strong>${spread90Ncr}★</strong> (2.4× the severe complaint rate).
     In written 90-day complaints (<strong>n=${d.kpis.r90_substantive_complaints}</strong>), <strong>${topTheme.label} (${topTheme.pct_of_substantive}%)</strong> and <strong>${secondTheme.label} (${secondTheme.pct_of_substantive}%)</strong> lead—one a store-floor service problem, the other a deliberate margin trade-off.
   `;
 
   document.getElementById('kpiReply').textContent = `${unansweredPct}%`;
-  document.getElementById('kpiReplySub').textContent = `${unanswered12}/${d.kpis.r90_low12_count} severe 1–2★ unanswered (${d.kpis.r90_reply_12_pct}% replied) · Pune lowest at 20% (2/10)`;
+  document.getElementById('kpiReplySub').textContent = `${unanswered12}/${d.kpis.r90_low12_count} severe 1–2★ unanswered · Pune 15.4% (6/39) & Mumbai 0% (0/14)`;
 
   document.getElementById('kpiSpread').textContent = `${spread90Ncr}★ Gap`;
-  document.getElementById('kpiSpreadSub').textContent = `90d avg: Delhi NCR ${ncr.r90_avg_rating}★ (29 stores) vs Bengaluru ${blr.r90_avg_rating}★ (52 stores)`;
+  document.getElementById('kpiSpreadSub').textContent = `90d avg: Delhi NCR ${ncr.r90_avg_rating}★ (n=${ncr.r90_reviews.toLocaleString()}) vs Bengaluru ${blr.r90_avg_rating}★ (n=${blr.r90_reviews.toLocaleString()})`;
 
   document.getElementById('kpiLow12').textContent = `${d.kpis.r90_low12_pct}%`;
   document.getElementById('kpiLow12Sub').textContent = `${d.kpis.r90_low12_count} severe 1–2★ (${d.kpis.critical_stores_count} Critical outlets, all shown below)`;
 
   document.getElementById('kpiNoise').textContent = `${d.kpis.r90_low_effort_5_pct}% of all reviews`;
-  document.getElementById('kpiNoiseSub').textContent = `${d.kpis.r90_blank_5_count} blank + ${d.kpis.r90_short_5_count} ≤5-word 5★ reviews out of ${d.meta.total_90d_reviews.toLocaleString()} total`;
+  document.getElementById('kpiNoiseSub').textContent = `${d.kpis.r90_blank_5_count.toLocaleString()} blank + ${d.kpis.r90_short_5_count.toLocaleString()} ≤5-word 5★ reviews out of ${d.meta.total_90d_reviews.toLocaleString()} total`;
 }
 
 function renderOverviewCharts(d) {
@@ -254,7 +255,7 @@ function renderOverviewCharts(d) {
 
 function renderWatchlist(d) {
   document.getElementById('watchlistTitle').textContent =
-    `Inspection Watchlist — All ${d.priority_watchlist.length} Critical Outlets (Prompt to Look, Not a Final Verdict)`;
+    `Inspection Watchlist — All ${d.priority_watchlist.length} Critical Outlets`;
   const tbody = document.getElementById('watchlistBody');
   tbody.innerHTML = d.priority_watchlist
     .map((s) => {
